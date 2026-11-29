@@ -199,7 +199,7 @@ Motion should be basic but mouthwatering: every effect acts out the story, runs 
 | Moment | Desktop | Phone | Calm mode (reduced motion) |
 |---|---|---|---|
 | World backdrop | 3 parallax layers; cross-fades into the next world | 2 layers, no parallax on low power | Still image per chapter |
-| Operator boot (00) | Jacks light up, KAYODE types in, optional dial tone (muted by default); max 1.2 s, once per session | Same, shorter | Show the hero at once |
+| Operator boot (00) | Jacks light up, KAYODE types in, optional dial tone (muted by default); about 2 s, once per session | Same, shorter (about 1.8 s) | Show the hero at once |
 | Patch the line (01) | Drag a plug into "Their users"; the cable goes live and the page glides on | Tap a jack to auto-patch | Cables already connected |
 | One cable down the page | A live cable draws as you scroll and clicks into each section jack; it is the progress bar | A thin rail on the left edge | Static rail, filled by section |
 | Lines connecting (02–05) | Window dials in: DIALING → RINGING → LIVE, cable draws to the users | Triggers at 40% in view, once | Appear already LIVE |

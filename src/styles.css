@@ -259,7 +259,8 @@ html.show-lock body {
 /*
  * 00 · Operator boot. Shown only while <html> has `boot` (see BOOT_SCRIPT).
  * Jacks light left to right, KAYODE types in, then the screen fades out.
- * Desktop runs 1.2s; phones scale every time by --k to 0.9s.
+ * Desktop runs 2.1s; phones scale every time by --k to about 1.8s. Kayode
+ * asked for a slower boot than the spec's 1.2s so the name can be read.
  */
 .boot-screen {
   display: none;
@@ -268,17 +269,17 @@ html.show-lock body {
 
 @media (width < 48rem) {
   .boot-screen {
-    --k: 0.75;
+    --k: 0.85;
   }
 }
 
 html.boot .boot-screen {
   display: flex;
-  animation: boot-out calc(200ms * var(--k)) ease-in calc(1000ms * var(--k)) forwards;
+  animation: boot-out calc(300ms * var(--k)) ease-in calc(1800ms * var(--k)) forwards;
 }
 
 html.boot .boot-jack {
-  animation: boot-jack calc(120ms * var(--k)) ease-out calc((40ms * var(--i)) * var(--k)) both;
+  animation: boot-jack calc(150ms * var(--k)) ease-out calc((60ms * var(--i)) * var(--k)) both;
 }
 
 /* Each letter takes no width until it is typed, so the caret moves with the text. */
@@ -289,11 +290,11 @@ html.boot .boot-jack {
 }
 
 html.boot .boot-letter {
-  animation: boot-type 1ms linear calc((450ms + 80ms * var(--i)) * var(--k)) both;
+  animation: boot-type 1ms linear calc((700ms + 140ms * var(--i)) * var(--k)) both;
 }
 
 html.boot .boot-caret {
-  animation: boot-blink calc(250ms * var(--k)) steps(1) infinite;
+  animation: boot-blink calc(300ms * var(--k)) steps(1) infinite;
 }
 
 @keyframes boot-jack {
