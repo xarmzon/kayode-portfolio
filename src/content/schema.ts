@@ -95,6 +95,14 @@ export const callLogEntrySchema = z.object({
   line: z.string(),
   /** Still in this role today. */
   current: z.boolean().optional(),
+  /** Which Career Calendar row the role sits on. */
+  calendar: z.enum(['yalo', 'penaid', 'cousant', 'mayovest', 'teaching', 'builds']),
+  /** Last year, for roles that ended or paused (University of Ilorin and Mayovest teaching). */
+  end: year.optional(),
+  /** The company's public site, linked from the calendar popover. */
+  site: url.optional(),
+  /** A shorter label, used only on short bars (under 1.5 years) on the Career Calendar timeline. */
+  short: z.string().optional(),
 })
 
 export const classroomSchema = z.object({
@@ -152,3 +160,32 @@ export type LineWindowCopy = z.infer<typeof lineWindowSchema>
 
 export const nowSchema = z.object({ label: z.string() })
 export type Now = z.infer<typeof nowSchema>
+
+export const careerCalendarSchema = z.object({
+  title: z.string(),
+  heading: z.string(),
+  views: z.object({
+    day: z.string(),
+    week: z.string(),
+    month: z.string(),
+    year: z.string(),
+    timeline: z.string(),
+  }),
+  today: z.string(),
+  bookCall: z.string(),
+  myCalendars: z.string(),
+  calendars: z.object({
+    yalo: z.string(),
+    penaid: z.string(),
+    cousant: z.string(),
+    mayovest: z.string(),
+    teaching: z.string(),
+    builds: z.string(),
+  }),
+  now: z.string(),
+  since: z.string(),
+  visit: z.string(),
+  onTheLineToday: z.string(),
+  nothingThisYear: z.string(),
+})
+export type CareerCalendarCopy = z.infer<typeof careerCalendarSchema>

@@ -8,6 +8,13 @@
 @import 'shadcn/tailwind.css';
 
 /*
+ * The site is always dark-first and has no theme switch. shadcn components
+ * carry dark: styles meant for a toggle; scope them to a .dark class the site
+ * never sets, so they don't fire when the visitor's system is in dark mode.
+ */
+@custom-variant dark (&:is(.dark *));
+
+/*
  * Design tokens. The single source of truth for colour, type, shape and
  * elevation. The site is dark-first; light "paper" surfaces sit on top.
  */
@@ -215,5 +222,23 @@
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/*
+ * Career Calendar event popovers: the browser's own popover, placed above
+ * its bar with CSS anchor positioning where supported, centred otherwise.
+ */
+.event-trigger {
+  anchor-name: var(--anchor);
+}
+
+@supports (position-area: top) {
+  .event-popover {
+    position-anchor: var(--anchor);
+    position-area: top;
+    position-try-fallbacks: flip-block;
+    inset: auto;
+    margin: 0.5rem;
   }
 }

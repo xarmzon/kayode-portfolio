@@ -21,6 +21,7 @@ describe('content schema', () => {
     ['trailMap', schema.trailMapSchema, story.trailMap],
     ['lineWindow', schema.lineWindowSchema, story.lineWindow],
     ['now', schema.nowSchema, story.now],
+    ['careerCalendar', schema.careerCalendarSchema, story.careerCalendar],
   ] as const)('%s is valid', (_name, s, data) => {
     expect(() => s.parse(data)).not.toThrow()
   })
@@ -65,11 +66,20 @@ describe('content rules', () => {
     expect(getNeighbours('mountain').next).toBeUndefined()
   })
 
-  it('marks Cousant (2026), YALO and Penaid as current roles', () => {
-    expect(callLog.filter((e) => e.current).map((e) => `${e.where} ${e.year}`)).toEqual([
-      'Cousant Limited 2026',
-      'YALO 2025',
-      'Penaid 2023',
+  it('marks the roles Kayode still holds as current', () => {
+    expect(callLog.filter((e) => e.current).map((e) => `${e.where} ${e.role}`)).toEqual([
+      'Cousant Limited Consultant Software Developer',
+      'YALO Full-Stack Lead Developer',
+      'Penaid Senior Developer',
+      'Mayovest Website Developer',
+    ])
+  })
+
+  it('shows end years only for the teaching roles that ended or paused', () => {
+    const withEnd = callLog.filter((e) => e.end !== undefined)
+    expect(withEnd.map((e) => `${e.where} ${e.year}–${e.end}`)).toEqual([
+      'Mayovest 2022–2026',
+      'University of Ilorin 2017–2021',
     ])
   })
 })
