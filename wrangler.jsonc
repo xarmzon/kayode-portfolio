@@ -13,6 +13,13 @@
   },
   "upload_source_maps": true,
   /**
+   * Pages are prerendered as <route>/index.html. Serve them at /route (the
+   * links the site and its share cards use) instead of redirecting to /route/.
+   */
+  "assets": {
+    "html_handling": "drop-trailing-slash",
+  },
+  /**
    * Smart Placement
    * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
    */
