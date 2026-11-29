@@ -290,6 +290,9 @@ export const trailMap: TrailMap = {
 /** Labels on the line windows (02, 03, 05). */
 export const lineWindow: LineWindowCopy = {
   live: 'Live',
+  dialing: 'Dialing…',
+  ringing: 'Ringing',
+  users: 'Its users',
   since: 'since',
   visit: 'Visit',
 }

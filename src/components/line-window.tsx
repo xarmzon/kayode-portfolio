@@ -1,6 +1,7 @@
 import { chapterPath, fundron, getChapter, lineWindow, type Line } from '@/content'
 import { OsWindow, type WindowTone } from '@/components/os-window'
 import { WorldThumbnail } from '@/components/world/world-backdrop'
+import { useDialIn } from '@/components/use-dial-in'
 
 /** Window colour per line, from the design canvas. */
 const tone: Record<Line['id'], WindowTone> = {
@@ -14,6 +15,7 @@ const tone: Record<Line['id'], WindowTone> = {
  * thumbnail stamped LIVE, and the role beside it.
  */
 export function LineWindow({ line }: { line: Line }) {
+  const { ref: dialRef, state: dialState } = useDialIn<HTMLDivElement>()
   const chapter = getChapter(line.chapter)
   const [before, after] = line.body.split('{fundron}')
   const action =
@@ -28,7 +30,11 @@ export function LineWindow({ line }: { line: Line }) {
       route={chapterPath(line.chapter)}
       tone={tone[line.id]}
     >
-      <div className="grid gap-4 p-3.5 md:grid-cols-[minmax(15rem,0.9fr)_minmax(0,2fr)] md:gap-6">
+      <div
+        ref={dialRef}
+        data-dial={dialState}
+        className="grid gap-4 p-3.5 md:grid-cols-[minmax(15rem,0.9fr)_minmax(0,2fr)] md:gap-6"
+      >
         {/* A 4:3 crop keeps about half of the 360×150 scene in view; taller boxes lose the props. */}
         <div className="relative aspect-[16/10] self-start overflow-hidden rounded-[1.125rem] md:aspect-[4/3]">
           <WorldThumbnail slug={line.chapter} className="absolute inset-0" />
@@ -39,17 +45,28 @@ export function LineWindow({ line }: { line: Line }) {
             aria-hidden="true"
             className="absolute right-4 bottom-4 -rotate-10 rounded-[10px] border-3 border-lime bg-[rgba(8,16,11,0.55)] px-2.5 py-1.5 label text-[0.8125rem] tracking-[0.12em] text-lime"
           >
-            ● {lineWindow.live}
+            <DialLabel live={`● ${lineWindow.live}`} />
           </span>
         </div>
 
         <div className="flex min-w-0 flex-col gap-4 px-2 pt-2 pb-4 md:py-7 md:pr-8 md:pl-2">
           <p className="flex flex-wrap items-center gap-2.5 label text-xs">
-            <span className="inline-flex items-center gap-2 rounded-pill bg-ink px-3 py-1.5 text-lime">
-              <span aria-hidden="true" className="size-1.75 rounded-full bg-signal" />
-              {lineWindow.live} · {lineWindow.since} {line.since}
+            <span className="dial-pill inline-flex items-center gap-2 rounded-pill bg-ink px-3 py-1.5 text-lime">
+              <span aria-hidden="true" className="dial-dot size-1.75 rounded-full bg-signal" />
+              <DialLabel live={`${lineWindow.live} · ${lineWindow.since} ${line.since}`} />
             </span>
             <span className="text-muted-ink">{line.role}</span>
+          </p>
+          {/* The line's cable, drawing from the company to its users as it connects. */}
+          <p
+            aria-hidden="true"
+            className="flex items-center gap-2.5 label text-[0.625rem] text-muted-ink"
+          >
+            <span>{line.company}</span>
+            <span className="relative h-1 flex-1 overflow-hidden rounded-full bg-ink/15">
+              <span className="dial-cable absolute inset-0 origin-left rounded-full bg-ink" />
+            </span>
+            <span>{lineWindow.users}</span>
           </p>
           {line.kicker && <p className="label text-xs text-ink">{line.kicker}</p>}
           <h1 className="font-display text-[clamp(1.625rem,2.6vw,2.375rem)] leading-[1.06] tracking-[-0.02em]">
@@ -92,5 +109,19 @@ export function LineWindow({ line }: { line: Line }) {
         </div>
       </div>
     </OsWindow>
+  )
+}
+
+/**
+ * The connection status. All three states are in the markup; CSS shows the one
+ * matching the window's data-dial, so the prerendered page needs no script.
+ */
+function DialLabel({ live }: { live: string }) {
+  return (
+    <>
+      <span className="dial-label dial-dialing">{lineWindow.dialing}</span>
+      <span className="dial-label dial-ringing">{lineWindow.ringing}</span>
+      <span className="dial-label dial-live">{live}</span>
+    </>
   )
 }
