@@ -187,7 +187,7 @@ export const callLog: CallLogEntry[] = [
     year: 2022,
     where: 'Mayovest',
     role: 'Website Developer',
-    line: 'Built mayovest.com on WordPress and still looks after it',
+    line: 'Built mayovest.com on WordPress and still looks after it, with custom plugins for trainee certificates and a video carousel',
     current: true,
     calendar: 'mayovest',
     site: 'https://mayovest.com',

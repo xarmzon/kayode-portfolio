@@ -172,7 +172,7 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 | 2023 | Penaid | Senior Developer | Full-stack across the platform |
 | 2023 | Cousant Limited | Consultant Software Developer | Client and admin portals in React and Next.js — 30+ components, 90+ pages |
 | 2022 | Cousant Limited | Consultant (contract) | APIs and admin systems with React, Express and MongoDB on Docker and Nginx |
-| 2022 | Mayovest | Website Developer (current) | Built mayovest.com on WordPress and still looks after it |
+| 2022 | Mayovest | Website Developer (current) | Built mayovest.com on WordPress and still looks after it, with custom plugins for trainee certificates and a video carousel |
 | 2022 | Mayovest | Web Development Trainer | Taught HTML, CSS, JavaScript and React, 2022–2026; paused |
 | 2021 | Naurix Limited | Full-Stack Web Developer | Company site in Next.js — 11 pages, 33 components, on Vercel |
 | 2019 | University of Ilorin | Full-Stack Web Developer | A digital election platform used across faculties, plus a web CBT exam system |
