@@ -129,7 +129,10 @@ export const tools: Tool[] = [
 ]
 
 export const chipRows: ChipRow[] = [
-  { label: 'Backend', chips: ['Node.js', 'Express', 'ASP.NET Core', 'EF Core', 'Go'] },
+  {
+    label: 'Backend',
+    chips: ['Node.js', 'Express', 'ASP.NET Core', 'EF Core', 'Go', 'WordPress · PHP'],
+  },
   {
     label: 'Cloud',
     chips: ['AWS Lambda', 'SQS · SNS', 'API Gateway', 'S3', 'Serverless', 'Docker · Nginx'],
