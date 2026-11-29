@@ -18,6 +18,7 @@ import { ChapterLink } from '@/components/chapter-link'
 import { WorldBackdrop } from '@/components/world/world-backdrop'
 import { OsWindow } from '@/components/os-window'
 import { LineWindow } from '@/components/line-window'
+import { NowBadge } from '@/components/now-badge'
 
 /**
  * A chapter: its world fixed behind, its content in a KayodeOS window, and the
@@ -162,6 +163,7 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
                 <span className="font-mono text-lime">{entry.year}</span>
                 <span>
                   <strong>{entry.where}</strong> · {entry.role}
+                  {entry.current && <NowBadge />}
                   <br />
                   <span className="text-muted-dark">{entry.line}</span>
                 </span>

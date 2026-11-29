@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { callLog, languages, site } from '@/content'
 import { Button } from '@/components/ui/button'
 import { seo } from '@/lib/seo'
+import { NowBadge } from '@/components/now-badge'
 
 export const Route = createFileRoute('/quick')({
   head: () =>
@@ -35,7 +36,7 @@ function Quick() {
         {callLog.map((e) => (
           <li key={`${e.year}-${e.where}-${e.role}`}>
             <span className="font-mono text-lime">{e.year}</span> <strong>{e.where}</strong> —{' '}
-            {e.role}. <span className="text-muted-dark">{e.line}</span>
+            {e.role}.{e.current && <NowBadge />} <span className="text-muted-dark">{e.line}</span>
           </li>
         ))}
       </ul>

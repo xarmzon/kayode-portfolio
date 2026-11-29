@@ -93,6 +93,8 @@ export const callLogEntrySchema = z.object({
   where: z.string(),
   role: z.string(),
   line: z.string(),
+  /** Still in this role today. */
+  current: z.boolean().optional(),
 })
 
 export const classroomSchema = z.object({
@@ -147,3 +149,6 @@ export const lineWindowSchema = z.object({
   visit: z.string(),
 })
 export type LineWindowCopy = z.infer<typeof lineWindowSchema>
+
+export const nowSchema = z.object({ label: z.string() })
+export type Now = z.infer<typeof nowSchema>

@@ -20,6 +20,7 @@ describe('content schema', () => {
     ['statusBar', schema.statusBarSchema, story.statusBar],
     ['trailMap', schema.trailMapSchema, story.trailMap],
     ['lineWindow', schema.lineWindowSchema, story.lineWindow],
+    ['now', schema.nowSchema, story.now],
   ] as const)('%s is valid', (_name, s, data) => {
     expect(() => s.parse(data)).not.toThrow()
   })
@@ -62,5 +63,9 @@ describe('content rules', () => {
     expect(getNeighbours('yalo').next?.slug).toBe('penaid')
     expect(getNeighbours('start').prev).toBeUndefined()
     expect(getNeighbours('mountain').next).toBeUndefined()
+  })
+
+  it('marks YALO and Penaid as current roles', () => {
+    expect(callLog.filter((e) => e.current).map((e) => e.where)).toEqual(['YALO', 'Penaid'])
   })
 })

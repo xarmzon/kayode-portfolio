@@ -189,7 +189,7 @@ function MapStop({ chapter, state }: { chapter: Chapter; state: StopState }) {
       <span className="relative">
         <span
           className={cn(
-            'block size-12 rounded-full border-[3px] border-ink shadow-[0_0_0_4px_var(--paper)] transition-transform group-hover:scale-110 lg:size-16',
+            'block size-12 rounded-full border-3 border-ink shadow-[0_0_0_4px_var(--paper)] transition-transform group-hover:scale-110 lg:size-16',
           )}
           style={{
             // Solid, not see-through, so the trail never shows through a stop.

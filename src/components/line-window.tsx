@@ -37,7 +37,7 @@ export function LineWindow({ line }: { line: Line }) {
           </span>
           <span
             aria-hidden="true"
-            className="absolute right-4 bottom-4 -rotate-10 rounded-[10px] border-[3px] border-lime bg-[rgba(8,16,11,0.55)] px-2.5 py-1.5 label text-[0.8125rem] tracking-[0.12em] text-lime"
+            className="absolute right-4 bottom-4 -rotate-10 rounded-[10px] border-3 border-lime bg-[rgba(8,16,11,0.55)] px-2.5 py-1.5 label text-[0.8125rem] tracking-[0.12em] text-lime"
           >
             ● {lineWindow.live}
           </span>
@@ -46,7 +46,7 @@ export function LineWindow({ line }: { line: Line }) {
         <div className="flex min-w-0 flex-col gap-4 px-2 pt-2 pb-4 md:py-7 md:pr-8 md:pl-2">
           <p className="flex flex-wrap items-center gap-2.5 label text-xs">
             <span className="inline-flex items-center gap-2 rounded-pill bg-ink px-3 py-1.5 text-lime">
-              <span aria-hidden="true" className="size-[7px] rounded-full bg-signal" />
+              <span aria-hidden="true" className="size-1.75 rounded-full bg-signal" />
               {lineWindow.live} · {lineWindow.since} {line.since}
             </span>
             <span className="text-muted-ink">{line.role}</span>
@@ -59,7 +59,7 @@ export function LineWindow({ line }: { line: Line }) {
             {before}
             {after !== undefined && (
               <>
-                <a href={fundron.href} className="underline underline-offset-[3px]">
+                <a href={fundron.href} className="underline underline-offset-3">
                   {fundron.label}
                 </a>
                 {after}
@@ -81,7 +81,7 @@ export function LineWindow({ line }: { line: Line }) {
           {action && (
             <a
               href={action.href}
-              className="mt-1 inline-flex min-h-[3.125rem] items-center self-start rounded-pill border-2 border-ink bg-ink px-5 font-bold text-paper hover:bg-panel"
+              className="mt-1 inline-flex min-h-12.5 items-center self-start rounded-pill border-2 border-ink bg-ink px-5 font-bold text-paper hover:bg-panel"
             >
               {action.label}
               <span aria-hidden="true" className="ml-2">

@@ -47,7 +47,7 @@ export function OsWindow({ title, route, tone = 'dark', className, children }: P
       className={cn('overflow-hidden rounded-[1.625rem] shadow-window', t.window, className)}
     >
       <div className={cn('flex items-center gap-3 border-b-[1.5px] px-4 py-3 md:px-5', t.bar)}>
-        <span aria-hidden="true" className="flex shrink-0 gap-[7px]">
+        <span aria-hidden="true" className="flex shrink-0 gap-1.75">
           <span className="size-3 rounded-full bg-alert" />
           <span className="size-3 rounded-full bg-lime ring-1 ring-ink/10" />
           <span className="size-3 rounded-full bg-signal" />

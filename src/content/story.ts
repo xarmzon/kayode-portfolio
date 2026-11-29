@@ -6,6 +6,7 @@ import type {
   Language,
   Line,
   LineWindowCopy,
+  Now,
   Ring,
   StatusBar,
   Tool,
@@ -149,8 +150,15 @@ export const callLog: CallLogEntry[] = [
     where: 'YALO',
     role: 'Full-Stack Lead Developer',
     line: 'Backend and frontend end to end',
+    current: true,
   },
-  { year: 2023, where: 'Penaid', role: 'Senior Developer', line: 'Full-stack across the platform' },
+  {
+    year: 2023,
+    where: 'Penaid',
+    role: 'Senior Developer',
+    line: 'Full-stack across the platform',
+    current: true,
+  },
   {
     year: 2023,
     where: 'Cousant Limited',
@@ -243,3 +251,6 @@ export const lineWindow: LineWindowCopy = {
   since: 'since',
   visit: 'Visit',
 }
+
+/** Marks roles Kayode still holds. */
+export const now: Now = { label: 'Now' }
