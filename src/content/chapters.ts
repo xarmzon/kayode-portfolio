@@ -123,3 +123,9 @@ export function getChapter(slug: ChapterSlug) {
 export function chapterPath(slug: ChapterSlug) {
   return slug === 'start' ? '/' : `/trail/${slug}`
 }
+
+/** The chapters before and after `slug` on the trail. Matches by slug, never by object. */
+export function getNeighbours(slug: ChapterSlug) {
+  const index = chapters.findIndex((c) => c.slug === slug)
+  return { prev: chapters[index - 1], next: chapters[index + 1] }
+}

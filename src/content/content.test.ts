@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { callLog, chapterPath, chapterSlugs, chapters, lines, site } from '@/content'
+import { callLog, chapterPath, chapterSlugs, chapters, getNeighbours, lines, site } from '@/content'
 import * as schema from './schema'
 import * as story from './story'
 
@@ -54,5 +54,12 @@ describe('content rules', () => {
   it('refers to the cooperative client only generically', () => {
     const copy = JSON.stringify({ ...story, site })
     expect(copy).toContain('a cooperative savings platform')
+  })
+
+  it('finds the next and previous chapters by slug', () => {
+    expect(getNeighbours('yalo').prev?.slug).toBe('roots')
+    expect(getNeighbours('yalo').next?.slug).toBe('penaid')
+    expect(getNeighbours('start').prev).toBeUndefined()
+    expect(getNeighbours('summit').next).toBeUndefined()
   })
 })
