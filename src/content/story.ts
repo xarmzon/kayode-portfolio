@@ -5,6 +5,8 @@ import type {
   Hero,
   Language,
   Line,
+  LineWindowCopy,
+  Now,
   Ring,
   StatusBar,
   Tool,
@@ -50,7 +52,7 @@ export const lines: Line[] = [
   },
   {
     id: 'cousant',
-    chapter: 'seedbed',
+    chapter: 'garden',
     line: 'Line 03',
     company: 'Cousant',
     role: 'Consultant Software Developer',
@@ -142,14 +144,22 @@ export const callLog: CallLogEntry[] = [
     where: 'Cousant Limited',
     role: 'Consultant Software Developer',
     line: 'Fundron admin frontend and a Zoho Sigma extension',
+    current: true,
   },
   {
     year: 2025,
     where: 'YALO',
     role: 'Full-Stack Lead Developer',
     line: 'Backend and frontend end to end',
+    current: true,
   },
-  { year: 2023, where: 'Penaid', role: 'Senior Developer', line: 'Full-stack across the platform' },
+  {
+    year: 2023,
+    where: 'Penaid',
+    role: 'Senior Developer',
+    line: 'Full-stack across the platform',
+    current: true,
+  },
   {
     year: 2023,
     where: 'Cousant Limited',
@@ -235,3 +245,13 @@ export const trailMap: TrailMap = {
   resume: 'Pick up where you left off',
   legend: { visited: 'Visited', here: 'You are here', ahead: 'Not yet' },
 }
+
+/** Labels on the line windows (02, 03, 05). */
+export const lineWindow: LineWindowCopy = {
+  live: 'Live',
+  since: 'since',
+  visit: 'Visit',
+}
+
+/** Marks roles Kayode still holds. */
+export const now: Now = { label: 'Now' }

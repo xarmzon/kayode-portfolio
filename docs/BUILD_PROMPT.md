@@ -99,7 +99,7 @@ There are three ways in: the journey (default), the trail map (jump anywhere), a
 | Route | Screen |
 |---|---|
 | `/` | Chapter 00, Dial in (the journey starts here) |
-| `/trail/<chapter>` | Each chapter: `start`, `roots`, `yalo`, `penaid`, `river`, `seedbed`, `meadow`, `vines`, `rings`, `clearing`, `summit` |
+| `/trail/<chapter>` | Each chapter: `start`, `roots`, `yalo`, `penaid`, `river`, `garden`, `field`, `vines`, `rings`, `campfire`, `mountain` |
 | `/map` | Trail map with "You are here" and visited stops |
 | `/calendar` | Career Calendar (timeline view by default) |
 | `/quick` | The 60-second version |
@@ -115,15 +115,15 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 |---|---|---|---|
 | 00 | Dial in | Night forest, fireflies blinking in binary | Presses any key or taps; the cursor becomes a plug |
 | 01 | Operator on duty | Root exchange, roots as patch cables | Drags a plug into the board (tap on phones) |
-| 02 | Line 01 — YALO | Homes in the canopy | Watches the line go DIALING → RINGING → LIVE |
-| 03 | Line 02 — Penaid | Old-growth grove with saplings | Scrolls; the Penaid tags snap on |
+| 02 | Line 01 — YALO | Homes in the treetops | Watches the line go DIALING → RINGING → LIVE |
+| 03 | Line 02 — Penaid | Old trees with young ones growing | Scrolls; the Penaid tags snap on |
 | 04 | Send a packet (interlude) | Data river carrying packets | Plays the river toy |
-| 05 | Line 03 — Consulting | The seedbed | Scrolls; the Cousant work sprouts |
-| 06 | The switch room | Language meadow, one flower per language | Picks a language plug |
+| 05 | Line 03 — Consulting | A garden of new shoots | Scrolls; the Cousant work sprouts |
+| 06 | The switch room | Language field, one flower per language | Picks a language plug |
 | 07 | Patch cables | Vine wall | Pulls a tool's cable to see where it was used |
 | 08 | The call log | Tree rings, one ring per year | Rewinds the years, or opens the Career Calendar |
-| 09 | The classroom | A clearing at dusk, code in the stars | Taps the board to change the lesson's language |
-| 10 | Ring the line | Summit at sunrise with a signal tower | Holds to dial; gets their own call log |
+| 09 | The classroom | A campfire in the woods at sunset, code in the stars | Taps the board to change the lesson's language |
+| 10 | Ring the line | Mountain top at sunrise with a signal tower | Holds to dial; gets their own call log |
 
 **00 – 01 · Intro and hero**
 

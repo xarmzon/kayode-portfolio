@@ -5,12 +5,12 @@ export const chapterSlugs = [
   'yalo',
   'penaid',
   'river',
-  'seedbed',
-  'meadow',
+  'garden',
+  'field',
   'vines',
   'rings',
-  'clearing',
-  'summit',
+  'campfire',
+  'mountain',
 ] as const
 
 export type ChapterSlug = (typeof chapterSlugs)[number]

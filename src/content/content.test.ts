@@ -19,6 +19,8 @@ describe('content schema', () => {
     ['ring', schema.ringSchema, story.ring],
     ['statusBar', schema.statusBarSchema, story.statusBar],
     ['trailMap', schema.trailMapSchema, story.trailMap],
+    ['lineWindow', schema.lineWindowSchema, story.lineWindow],
+    ['now', schema.nowSchema, story.now],
   ] as const)('%s is valid', (_name, s, data) => {
     expect(() => s.parse(data)).not.toThrow()
   })
@@ -60,6 +62,14 @@ describe('content rules', () => {
     expect(getNeighbours('yalo').prev?.slug).toBe('roots')
     expect(getNeighbours('yalo').next?.slug).toBe('penaid')
     expect(getNeighbours('start').prev).toBeUndefined()
-    expect(getNeighbours('summit').next).toBeUndefined()
+    expect(getNeighbours('mountain').next).toBeUndefined()
+  })
+
+  it('marks Cousant (2026), YALO and Penaid as current roles', () => {
+    expect(callLog.filter((e) => e.current).map((e) => `${e.where} ${e.year}`)).toEqual([
+      'Cousant Limited 2026',
+      'YALO 2025',
+      'Penaid 2023',
+    ])
   })
 })

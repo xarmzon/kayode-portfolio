@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { callLog } from '@/content'
 import { seo } from '@/lib/seo'
+import { NowBadge } from '@/components/now-badge'
 
 export const Route = createFileRoute('/calendar')({
   head: () =>
@@ -23,6 +24,7 @@ function CareerCalendar() {
           <li key={`${e.year}-${e.where}-${e.role}`} className="rounded-lg bg-panel p-4">
             <span className="font-mono text-lime">{e.year}</span> · <strong>{e.where}</strong> ·{' '}
             {e.role}
+            {e.current && <NowBadge />}
           </li>
         ))}
       </ol>

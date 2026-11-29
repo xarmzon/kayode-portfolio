@@ -93,6 +93,8 @@ export const callLogEntrySchema = z.object({
   where: z.string(),
   role: z.string(),
   line: z.string(),
+  /** Still in this role today. */
+  current: z.boolean().optional(),
 })
 
 export const classroomSchema = z.object({
@@ -140,3 +142,13 @@ export const trailMapSchema = z.object({
   legend: z.object({ visited: z.string(), here: z.string(), ahead: z.string() }),
 })
 export type TrailMap = z.infer<typeof trailMapSchema>
+
+export const lineWindowSchema = z.object({
+  live: z.string(),
+  since: z.string(),
+  visit: z.string(),
+})
+export type LineWindowCopy = z.infer<typeof lineWindowSchema>
+
+export const nowSchema = z.object({ label: z.string() })
+export type Now = z.infer<typeof nowSchema>

@@ -38,7 +38,7 @@ export function Pine({
   return <path d={pinePath(x, top, base)} fill={fill} />
 }
 
-/** A round-canopy tree: trunk plus a circle of crown. */
+/** A round tree: a trunk with a circle of leaves on top. */
 export function RoundTree({
   x,
   crownY,

@@ -1,15 +1,10 @@
 import type { ComponentType } from 'react'
 import type { ChapterSlug } from '@/content'
+import { cn } from '@/lib/utils'
 import { worldSky } from './palette'
-import {
-  PenaidScene,
-  RiverScene,
-  RootsScene,
-  SeedbedScene,
-  StartScene,
-  YaloScene,
-} from './scenes-a'
-import { ClearingScene, MeadowScene, RingsScene, SummitScene, VinesScene } from './scenes-b'
+import { SceneVariantContext } from './scene-frame'
+import { PenaidScene, RiverScene, RootsScene, GardenScene, StartScene, YaloScene } from './scenes-a'
+import { CampfireScene, FieldScene, RingsScene, MountainScene, VinesScene } from './scenes-b'
 
 /** One world per chapter. */
 const scenes: Record<ChapterSlug, ComponentType> = {
@@ -18,12 +13,12 @@ const scenes: Record<ChapterSlug, ComponentType> = {
   yalo: YaloScene,
   penaid: PenaidScene,
   river: RiverScene,
-  seedbed: SeedbedScene,
-  meadow: MeadowScene,
+  garden: GardenScene,
+  field: FieldScene,
   vines: VinesScene,
   rings: RingsScene,
-  clearing: ClearingScene,
-  summit: SummitScene,
+  campfire: CampfireScene,
+  mountain: MountainScene,
 }
 
 /**
@@ -39,6 +34,18 @@ export function WorldBackdrop({ slug }: { slug: ChapterSlug }) {
       style={{ backgroundColor: worldSky[slug] }}
     >
       <Scene />
+    </div>
+  )
+}
+
+/** The chapter's world drawn small, filling its box. Purely decorative. */
+export function WorldThumbnail({ slug, className }: { slug: ChapterSlug; className?: string }) {
+  const Scene = scenes[slug]
+  return (
+    <div aria-hidden="true" className={cn('relative overflow-hidden', className)}>
+      <SceneVariantContext value="thumbnail">
+        <Scene />
+      </SceneVariantContext>
     </div>
   )
 }
