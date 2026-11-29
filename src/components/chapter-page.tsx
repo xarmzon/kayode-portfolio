@@ -19,6 +19,8 @@ import { WorldBackdrop } from '@/components/world/world-backdrop'
 import { OsWindow } from '@/components/os-window'
 import { LineWindow } from '@/components/line-window'
 import { DialToneToggle } from '@/components/dial-tone-toggle'
+import { PatchPanel } from '@/components/patch-panel/patch-panel'
+import { promotionLabel } from '@/components/calendar/timeline'
 import { NowBadge } from '@/components/now-badge'
 
 /**
@@ -92,6 +94,7 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
           <div className="mt-4">
             <DialToneToggle />
           </div>
+          {chapter.slug === 'roots' && <PatchPanel />}
         </section>
       )
     case 'yalo':
@@ -167,6 +170,9 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
                 <span className="font-mono text-lime">{entry.year}</span>
                 <span>
                   <strong>{entry.where}</strong> · {entry.role}
+                  {entry.promotedFrom && (
+                    <span className="ml-2 label text-lime">{promotionLabel(entry)}</span>
+                  )}
                   {entry.current && <NowBadge />}
                   <br />
                   <span className="text-muted-dark">{entry.line}</span>

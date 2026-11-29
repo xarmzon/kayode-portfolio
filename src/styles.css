@@ -334,3 +334,30 @@ html.boot .boot-caret {
 html.boot body {
   overflow: hidden;
 }
+
+/*
+ * 01 · Patch panel. Cables and plugs glide to their new place with CSS
+ * transitions (path d, left/top), so snapping in costs no animation library.
+ * The live cable carries a travelling pulse. Reduced motion: no movement.
+ */
+.patch-cable {
+  transition: d 260ms ease-out;
+}
+
+.patch-plug {
+  transition:
+    left 260ms ease-out,
+    top 260ms ease-out;
+}
+
+.patch-pulse {
+  stroke-dasharray: 6 18;
+  animation: patch-pulse 450ms linear infinite;
+  opacity: 0.9;
+}
+
+@keyframes patch-pulse {
+  to {
+    stroke-dashoffset: -24;
+  }
+}

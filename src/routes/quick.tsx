@@ -4,6 +4,7 @@ import { ChapterLink } from '@/components/chapter-link'
 import { NowBadge } from '@/components/now-badge'
 import { OsWindow } from '@/components/os-window'
 import { seo } from '@/lib/seo'
+import { promotionLabel } from '@/components/calendar/timeline'
 
 export const Route = createFileRoute('/quick')({
   head: () =>
@@ -105,6 +106,7 @@ function Quick() {
                   <p className="mt-0.5 font-bold">
                     {company(e.where)} · {e.role}
                   </p>
+                  {e.promotedFrom && <p className="label text-lime">{promotionLabel(e)}</p>}
                   <p className="mt-0.5 text-sm text-[#CFD9D1]">{e.line}</p>
                 </li>
               ))}

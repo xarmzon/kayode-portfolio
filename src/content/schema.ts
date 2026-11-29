@@ -104,6 +104,8 @@ export const callLogEntrySchema = z.object({
   site: url.optional(),
   /** A shorter label, used only on short bars (under 1.5 years) on the Career Calendar timeline. */
   short: z.string().optional(),
+  /** The title held before a promotion within this role, and the year of it. */
+  promotedFrom: z.object({ role: z.string(), year }).optional(),
 })
 
 export const classroomSchema = z.object({
@@ -188,6 +190,8 @@ export const careerCalendarSchema = z.object({
   visit: z.string(),
   onTheLineToday: z.string(),
   nothingThisYear: z.string(),
+  /** `{year}` and `{role}` are filled in. */
+  promoted: z.string(),
 })
 export type CareerCalendarCopy = z.infer<typeof careerCalendarSchema>
 
@@ -246,3 +250,15 @@ export const bootSchema = z.object({
   dialToneOff: z.string(),
 })
 export type BootCopy = z.infer<typeof bootSchema>
+
+export const patchPanelSchema = z.object({
+  title: z.string(),
+  hintDrag: z.string(),
+  hintTap: z.string(),
+  users: z.string(),
+  usersShort: z.string(),
+  patch: z.string(),
+  live: z.string(),
+  connecting: z.string(),
+})
+export type PatchPanelCopy = z.infer<typeof patchPanelSchema>

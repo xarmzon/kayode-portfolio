@@ -5,6 +5,7 @@ import {
   barSpan,
   fractionalYear,
   laneBars,
+  promotionLabel,
   timelineYears,
   toPercent,
   yearsLabel,
@@ -80,6 +81,11 @@ describe('Career Calendar timeline', () => {
     if (!trainer) throw new Error('No Mayovest trainer role')
     expect(barSpan(trainer, today)).toEqual({ start: 2022, end: today })
     expect(yearsLabel(trainer)).toBe('2022–2026')
+  })
+
+  it('notes the Penaid promotion from Software Developer in 2026', () => {
+    expect(promotionLabel(entry('Penaid', 2023))).toBe('Promoted 2026 · from Software Developer')
+    expect(promotionLabel(entry('YALO', 2025))).toBeNull()
   })
 
   it('labels dates with start years only, except a given end year', () => {
