@@ -36,7 +36,7 @@ export function CallStatusBar() {
       role="region"
       aria-label="Call status"
       className={cn(
-        'fixed z-40 flex items-center rounded-pill bg-ink text-paper shadow-window ring-1 ring-rule',
+        'status-bar fixed z-40 flex items-center rounded-pill bg-ink text-paper shadow-window ring-1 ring-rule',
         // Phone: floating pill at the bottom.
         'inset-x-4 bottom-4 gap-3 py-1.5 pr-1.5 pl-4',
         // Desktop: full bar at the top.
