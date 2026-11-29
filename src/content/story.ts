@@ -8,6 +8,7 @@ import type {
   Line,
   LineWindowCopy,
   Now,
+  PhoneCopy,
   Ring,
   StatusBar,
   Tool,
@@ -311,4 +312,36 @@ export const careerCalendar: CareerCalendarCopy = {
   visit: 'Visit',
   onTheLineToday: 'On the line today',
   nothingThisYear: 'No new lines this year.',
+}
+
+/** KayodeOS on phones: the lock screen on / and the home screen on /map. */
+export const phone: PhoneCopy = {
+  lock: {
+    label: 'KayodeOS lock screen',
+    swipe: 'Swipe up to place your call',
+    placeCall: 'Place your call',
+    calendarNow: 'Calendar · now',
+    trail: 'Trail',
+    stops: 'stops',
+    now: 'now',
+  },
+  home: {
+    quickSettings: 'Quick settings · languages',
+    on: 'On',
+    today: 'Today',
+    apps: {
+      trail: 'Trail',
+      calendar: 'Calendar',
+      files: 'Files',
+      terminal: 'Terminal',
+      toolkit: 'Toolkit',
+      classroom: 'Classroom',
+      ring: 'Ring',
+      cv: 'CV',
+    },
+    search: 'Search my work',
+    searchPlaceholder: 'Search my work — “Zoho”, “Go”, “2019”…',
+    noResults: 'No lines match that yet.',
+    trailHeading: 'Every stop on the trail',
+  },
 }

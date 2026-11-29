@@ -189,3 +189,35 @@ export const careerCalendarSchema = z.object({
   nothingThisYear: z.string(),
 })
 export type CareerCalendarCopy = z.infer<typeof careerCalendarSchema>
+
+export const phoneSchema = z.object({
+  lock: z.object({
+    label: z.string(),
+    swipe: z.string(),
+    placeCall: z.string(),
+    calendarNow: z.string(),
+    trail: z.string(),
+    stops: z.string(),
+    now: z.string(),
+  }),
+  home: z.object({
+    quickSettings: z.string(),
+    on: z.string(),
+    today: z.string(),
+    apps: z.object({
+      trail: z.string(),
+      calendar: z.string(),
+      files: z.string(),
+      terminal: z.string(),
+      toolkit: z.string(),
+      classroom: z.string(),
+      ring: z.string(),
+      cv: z.string(),
+    }),
+    search: z.string(),
+    searchPlaceholder: z.string(),
+    noResults: z.string(),
+    trailHeading: z.string(),
+  }),
+})
+export type PhoneCopy = z.infer<typeof phoneSchema>

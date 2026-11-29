@@ -38,6 +38,19 @@ export function WorldBackdrop({ slug }: { slug: ChapterSlug }) {
   )
 }
 
+/**
+ * The chapter's world at full size, bottom-anchored, inside its own box.
+ * Unlike WorldBackdrop it takes no part in page-to-page cross-fades.
+ */
+export function WorldScene({ slug, className }: { slug: ChapterSlug; className?: string }) {
+  const Scene = scenes[slug]
+  return (
+    <div aria-hidden="true" className={cn('relative overflow-hidden', className)}>
+      <Scene />
+    </div>
+  )
+}
+
 /** The chapter's world drawn small, filling its box. Purely decorative. */
 export function WorldThumbnail({ slug, className }: { slug: ChapterSlug; className?: string }) {
   const Scene = scenes[slug]

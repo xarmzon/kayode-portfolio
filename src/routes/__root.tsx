@@ -3,6 +3,7 @@ import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { site } from '@/content'
 import { SiteNav } from '@/components/site-nav'
 import { CallStatusBar } from '@/components/call-status-bar'
+import { LOCK_SCREEN_SCRIPT } from '@/components/phone/lock-screen'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -30,8 +31,10 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // The lock screen script may add a class to <html> before React loads.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: LOCK_SCREEN_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
