@@ -1,4 +1,5 @@
-import { chapters, trailMap, type Chapter, type ChapterSlug } from '@/content'
+import { chapters, phone, trailMap, type Chapter, type ChapterSlug } from '@/content'
+import { HomeScreen } from '@/components/phone/home-screen'
 import { ChapterLink } from '@/components/chapter-link'
 import { worldSky } from '@/components/world/palette'
 import { useVisited } from '@/lib/visited'
@@ -147,8 +148,12 @@ export function TrailMap() {
         )}
       </div>
 
-      {/* Phones: the same trail as a vertical list. */}
-      <ol className="relative mt-8 space-y-2 md:hidden">
+      {/* Phones: the KayodeOS home screen, then the same trail as a list. */}
+      <div className="mt-8 md:hidden">
+        <HomeScreen />
+        <h2 className="mt-8 label text-muted-dark">{phone.home.trailHeading}</h2>
+      </div>
+      <ol className="relative mt-3 space-y-2 md:hidden">
         {chapters.map((c) => {
           const s = state(c.slug)
           return (

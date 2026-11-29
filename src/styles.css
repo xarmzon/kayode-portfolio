@@ -242,3 +242,16 @@
     margin: 0.5rem;
   }
 }
+
+/* Phone lock screen on /: hidden unless the head script asked for it. */
+.lock-screen {
+  display: none;
+}
+
+html.show-lock .lock-screen {
+  display: flex;
+}
+
+html.show-lock body {
+  overflow: hidden;
+}
