@@ -24,8 +24,9 @@ export const siteSchema = z.object({
   handle: z.string(),
   role: z.string(),
   location: z.string(),
-  /** Shown on /quick. Placeholder until Kayode confirms. */
+  /** Shown on /quick. */
   availability: z.string(),
+  timezone: z.string(),
   email: z.email(),
   cvPath: z.string().startsWith('/'),
   social: z.object({ github: url, linkedin: url }),
@@ -221,3 +222,18 @@ export const phoneSchema = z.object({
   }),
 })
 export type PhoneCopy = z.infer<typeof phoneSchema>
+
+export const quickSchema = z.object({
+  kicker: z.string(),
+  heading: z.string(),
+  rows: z.object({
+    now: z.string(),
+    stack: z.string(),
+    where: z.string(),
+    status: z.string(),
+  }),
+  stack: z.array(z.string()).min(1),
+  allRoles: z.string(),
+  actions: z.object({ cv: z.string(), ring: z.string(), walk: z.string() }),
+})
+export type QuickCopy = z.infer<typeof quickSchema>

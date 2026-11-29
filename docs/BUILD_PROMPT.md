@@ -260,5 +260,5 @@ Build in five phases and stop for review after each one.
 - [ ] Lighthouse mobile: Performance 90 or more, Accessibility 100.
 - [ ] No text breaks a rule in Confidentiality and copy rules.
 - [ ] Links: yalo.ng, penaid.co, mayovest.com, github.com/xarmzon, linkedin.com/in/rastaxarm, mailto:xarmzon@gmail.com.
-- [ ] Availability line on `/quick`: [YOUR AVAILABILITY].
+- [x] Availability line on `/quick`: Open to a new role or freelance work.
 - [ ] Domain chosen (shortlist: kayode.dev, rastaxarm.dev, kayodeadelola.dev, xarmzon.dev, kayode.com.ng).
