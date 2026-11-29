@@ -23,6 +23,7 @@ describe('content schema', () => {
     ['now', schema.nowSchema, story.now],
     ['careerCalendar', schema.careerCalendarSchema, story.careerCalendar],
     ['phone', schema.phoneSchema, story.phone],
+    ['quick', schema.quickSchema, story.quick],
   ] as const)('%s is valid', (_name, s, data) => {
     expect(() => s.parse(data)).not.toThrow()
   })

@@ -6,7 +6,8 @@ export const site: Site = {
   handle: 'Rastaxarm',
   role: 'Full-stack lead developer in fintech',
   location: 'Ilorin, Nigeria',
-  availability: '[YOUR AVAILABILITY]',
+  availability: 'Open to a new role or freelance work',
+  timezone: 'UTC+1',
   email: 'xarmzon@gmail.com',
   cvPath: '/cv.pdf',
   social: {

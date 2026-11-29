@@ -9,6 +9,7 @@ import type {
   LineWindowCopy,
   Now,
   PhoneCopy,
+  QuickCopy,
   Ring,
   StatusBar,
   Tool,
@@ -344,4 +345,14 @@ export const phone: PhoneCopy = {
     noResults: 'No lines match that yet.',
     trailHeading: 'Every stop on the trail',
   },
+}
+
+/** /quick, the 60-second version for recruiters. */
+export const quick: QuickCopy = {
+  kicker: 'The 60-second version',
+  heading: 'No trail, no toys — just the facts.',
+  rows: { now: 'Now', stack: 'Stack', where: 'Where', status: 'Status' },
+  stack: ['TypeScript', 'C#', 'Go', 'Deluge', 'Angular', 'React', 'AWS'],
+  allRoles: 'Every role, newest first',
+  actions: { cv: 'Download CV', ring: 'Ring the line', walk: 'Walk the trail' },
 }
