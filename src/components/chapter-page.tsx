@@ -19,6 +19,7 @@ import { WorldBackdrop } from '@/components/world/world-backdrop'
 import { OsWindow } from '@/components/os-window'
 import { LineWindow } from '@/components/line-window'
 import { DialToneToggle } from '@/components/dial-tone-toggle'
+import { PatchPanel } from '@/components/patch-panel/patch-panel'
 import { NowBadge } from '@/components/now-badge'
 
 /**
@@ -92,6 +93,7 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
           <div className="mt-4">
             <DialToneToggle />
           </div>
+          {chapter.slug === 'roots' && <PatchPanel />}
         </section>
       )
     case 'yalo':

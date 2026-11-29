@@ -246,3 +246,15 @@ export const bootSchema = z.object({
   dialToneOff: z.string(),
 })
 export type BootCopy = z.infer<typeof bootSchema>
+
+export const patchPanelSchema = z.object({
+  title: z.string(),
+  hintDrag: z.string(),
+  hintTap: z.string(),
+  users: z.string(),
+  usersShort: z.string(),
+  patch: z.string(),
+  live: z.string(),
+  connecting: z.string(),
+})
+export type PatchPanelCopy = z.infer<typeof patchPanelSchema>
