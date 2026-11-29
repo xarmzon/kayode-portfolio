@@ -262,3 +262,6 @@ export const patchPanelSchema = z.object({
   connecting: z.string(),
 })
 export type PatchPanelCopy = z.infer<typeof patchPanelSchema>
+
+export const scrollCableSchema = z.object({ next: z.string(), end: z.string() })
+export type ScrollCableCopy = z.infer<typeof scrollCableSchema>

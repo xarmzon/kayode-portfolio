@@ -83,9 +83,10 @@ describe('Career Calendar timeline', () => {
     expect(yearsLabel(trainer)).toBe('2022–2026')
   })
 
-  it('notes the Penaid promotion from Software Developer in 2026', () => {
+  it('notes the 2026 promotions at Penaid and YALO', () => {
     expect(promotionLabel(entry('Penaid', 2023))).toBe('Promoted 2026 · from Software Developer')
-    expect(promotionLabel(entry('YALO', 2025))).toBeNull()
+    expect(promotionLabel(entry('YALO', 2025))).toBe('Promoted 2026 · from Frontend Developer')
+    expect(promotionLabel(entry('Naurix Limited', 2021))).toBeNull()
   })
 
   it('labels dates with start years only, except a given end year', () => {

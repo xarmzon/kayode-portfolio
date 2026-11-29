@@ -12,6 +12,7 @@ import type {
   PatchPanelCopy,
   PhoneCopy,
   QuickCopy,
+  ScrollCableCopy,
   Ring,
   StatusBar,
   Tool,
@@ -162,6 +163,7 @@ export const callLog: CallLogEntry[] = [
     role: 'Full-Stack Lead Developer',
     line: 'Backend and frontend end to end',
     current: true,
+    promotedFrom: { role: 'Frontend Developer', year: 2026 },
     calendar: 'yalo',
     site: 'https://yalo.ng',
   },
@@ -380,4 +382,10 @@ export const patchPanel: PatchPanelCopy = {
   patch: 'Patch {company} through to their users',
   live: 'Live',
   connecting: 'Connecting {company}…',
+}
+
+/** The cable down each chapter. `{chapter}` is the next chapter's number and title. */
+export const scrollCable: ScrollCableCopy = {
+  next: 'Next on the line: {chapter}',
+  end: 'End of the line',
 }
