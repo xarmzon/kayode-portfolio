@@ -39,6 +39,26 @@ export function trailPath(count = chapters.length) {
 
 type StopState = 'here' | 'visited' | 'ahead'
 
+/** Stops this close to an edge hang their label inwards so it isn't cut off. */
+type Edge = 'left' | 'center' | 'right'
+const EDGE_ROOM = 160
+function edgeOf(slug: ChapterSlug): Edge {
+  const { x } = stops[slug]
+  return x < EDGE_ROOM ? 'left' : x > W - EDGE_ROOM ? 'right' : 'center'
+}
+
+// Keep the circle (size-12, lg:size-16) on the stop's point in every alignment.
+const stopShift: Record<Edge, string> = {
+  left: '-translate-x-6 lg:-translate-x-8',
+  center: '-translate-x-1/2',
+  right: '-translate-x-[calc(100%-1.5rem)] lg:-translate-x-[calc(100%-2rem)]',
+}
+const stopAlign: Record<Edge, string> = {
+  left: 'items-start',
+  center: 'items-center',
+  right: 'items-end',
+}
+
 function useStopStates() {
   const visited = useVisited()
   const here = visited.at(-1) ?? null
@@ -101,7 +121,7 @@ export function TrailMap() {
           {chapters.map((c) => (
             <li
               key={c.slug}
-              className="absolute -translate-x-1/2 -translate-y-1/2"
+              className={cn('absolute -translate-y-1/2', stopShift[edgeOf(c.slug)])}
               style={{
                 left: `${(stops[c.slug].x / W) * 100}%`,
                 top: `${(stops[c.slug].y / H) * 100}%`,
@@ -113,7 +133,10 @@ export function TrailMap() {
         </ol>
         {!here && (
           <p
-            className="absolute rounded-pill bg-ink px-2 py-1 label text-lime"
+            className={cn(
+              'absolute rounded-pill bg-ink px-2 py-1 label text-lime',
+              stopShift[edgeOf('start')],
+            )}
             style={{
               left: `${(stops.start.x / W) * 100}%`,
               top: `calc(${(stops.start.y / H) * 100}% + 3.5rem)`,
@@ -158,15 +181,23 @@ function MapStop({ chapter, state }: { chapter: Chapter; state: StopState }) {
   return (
     <ChapterLink
       slug={chapter.slug}
-      className="group flex flex-col items-center gap-1.5 rounded-xl focus-visible:outline-ink"
+      className={cn(
+        'group flex flex-col gap-1.5 rounded-xl focus-visible:outline-ink',
+        stopAlign[edgeOf(chapter.slug)],
+      )}
     >
       <span className="relative">
         <span
           className={cn(
             'block size-12 rounded-full border-[3px] border-ink shadow-[0_0_0_4px_var(--paper)] transition-transform group-hover:scale-110 lg:size-16',
-            state === 'ahead' && 'opacity-60 saturate-50',
           )}
-          style={{ backgroundColor: worldSky[chapter.slug] }}
+          style={{
+            // Solid, not see-through, so the trail never shows through a stop.
+            backgroundColor:
+              state === 'ahead'
+                ? `color-mix(in oklab, ${worldSky[chapter.slug]} 40%, #A9B5A8)`
+                : worldSky[chapter.slug],
+          }}
           aria-hidden="true"
         />
         <span className="absolute -top-2 -right-2">
@@ -235,7 +266,7 @@ function MapBackdrop() {
     { x: 980, y: 90, text: 'if (curious) walk();' },
     { x: 60, y: 730, text: '// start here' },
     { x: 1060, y: 740, text: 'return ring();' },
-    { x: 640, y: 470, text: 'queue.push(leaf)' },
+    { x: 330, y: 680, text: 'queue.push(leaf)' },
   ]
   return (
     <svg
