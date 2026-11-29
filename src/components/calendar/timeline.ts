@@ -7,6 +7,7 @@ export const calendarRows: { id: CalendarId; color: string }[] = [
   { id: 'yalo', color: 'var(--signal)' },
   { id: 'penaid', color: 'var(--lime)' },
   { id: 'cousant', color: '#FFFFFF' },
+  { id: 'mayovest', color: '#9FD8B6' },
   { id: 'teaching', color: '#B9D7A0' },
   { id: 'builds', color: '#E4EAD8' },
 ]
@@ -31,8 +32,37 @@ export function timelineYears(entries: CallLogEntry[], thisYear: number) {
  */
 export function barSpan(entry: CallLogEntry, today: number) {
   const start = entry.year
-  const end = entry.current ? Math.max(today, start + 0.25) : (entry.end ?? entry.year) + 1
+  // A past role fills its last year, but never runs past today (a role paused this year).
+  const end = entry.current
+    ? Math.max(today, start + 0.25)
+    : Math.min((entry.end ?? entry.year) + 1, Math.max(today, start + 0.25))
   return { start, end }
+}
+
+/**
+ * Stacks a row's bars into lanes so overlapping roles at the same company
+ * (Mayovest's two 2022 roles) sit one above the other, not on top of each other.
+ */
+export function laneBars(entries: CallLogEntry[], today: number) {
+  const laneEnds: number[] = []
+  const bars = [...entries]
+    .map((entry) => ({ entry, span: barSpan(entry, today) }))
+    .sort((a, b) => a.span.start - b.span.start || b.span.end - a.span.end)
+    .map((bar) => {
+      let lane = laneEnds.findIndex((end) => end <= bar.span.start)
+      if (lane === -1) lane = laneEnds.length
+      laneEnds[lane] = bar.span.end
+      return { ...bar, lane }
+    })
+  return { bars, lanes: Math.max(1, laneEnds.length) }
+}
+
+/** Bars shorter than this use the role's short label, if it has one. */
+export const SHORT_LABEL_YEARS = 1.5
+
+/** The text on a bar: the full role wherever it fits, the short label on short bars. */
+export function barLabel(entry: CallLogEntry, span: { start: number; end: number }) {
+  return span.end - span.start < SHORT_LABEL_YEARS ? (entry.short ?? entry.role) : entry.role
 }
 
 /** A position on the timeline as a percentage of its width. */

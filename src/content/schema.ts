@@ -96,12 +96,12 @@ export const callLogEntrySchema = z.object({
   /** Still in this role today. */
   current: z.boolean().optional(),
   /** Which Career Calendar row the role sits on. */
-  calendar: z.enum(['yalo', 'penaid', 'cousant', 'teaching', 'builds']),
-  /** Last year, shown only where the spec allows (University of Ilorin teaching). */
+  calendar: z.enum(['yalo', 'penaid', 'cousant', 'mayovest', 'teaching', 'builds']),
+  /** Last year, for roles that ended or paused (University of Ilorin and Mayovest teaching). */
   end: year.optional(),
   /** The company's public site, linked from the calendar popover. */
   site: url.optional(),
-  /** A shorter label for narrow bars on the Career Calendar timeline. */
+  /** A shorter label, used only on short bars (under 1.5 years) on the Career Calendar timeline. */
   short: z.string().optional(),
 })
 
@@ -178,6 +178,7 @@ export const careerCalendarSchema = z.object({
     yalo: z.string(),
     penaid: z.string(),
     cousant: z.string(),
+    mayovest: z.string(),
     teaching: z.string(),
     builds: z.string(),
   }),

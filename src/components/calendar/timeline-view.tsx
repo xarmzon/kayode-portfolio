@@ -1,7 +1,8 @@
-import { callLog, careerCalendar, type CallLogEntry } from '@/content'
+import { callLog, careerCalendar } from '@/content'
 import { EventButton } from './event-popover'
 import {
-  barSpan,
+  barLabel,
+  laneBars,
   calendarRows,
   fractionalYear,
   timelineYears,
@@ -21,7 +22,16 @@ export function TimelineView({ visible }: { visible: ReadonlySet<CalendarId> }) 
   const buildYear = Math.max(...callLog.map((e) => e.year))
   const today = todayDate ? fractionalYear(todayDate) : buildYear + 0.99
   const years = timelineYears(callLog, Math.floor(today))
-  const rows = calendarRows.filter((r) => visible.has(r.id))
+  const rows = calendarRows
+    .filter((r) => visible.has(r.id))
+    .map((r) => ({
+      ...r,
+      ...laneBars(
+        callLog.filter((e) => e.calendar === r.id),
+        today,
+      ),
+    }))
+  const totalLanes = rows.reduce((sum, r) => sum + r.lanes, 0)
 
   return (
     <div>
@@ -48,9 +58,9 @@ export function TimelineView({ visible }: { visible: ReadonlySet<CalendarId> }) 
               key={row.id}
               id={row.id}
               color={row.color}
-              entries={callLog.filter((e) => e.calendar === row.id)}
+              bars={row.bars}
+              lanes={row.lanes}
               years={years}
-              today={today}
             />
           ))}
 
@@ -62,7 +72,7 @@ export function TimelineView({ visible }: { visible: ReadonlySet<CalendarId> }) 
                 className="pointer-events-none absolute bottom-0 w-0.5 bg-alert"
                 style={{
                   left: `${toPercent(today, years)}%`,
-                  height: `calc(${rows.length} * 3.75rem + 2rem)`,
+                  height: `calc(${totalLanes} * ${LANE_REM}rem + 2rem)`,
                 }}
               >
                 <span className="absolute -top-1.5 -left-[5px] size-3 rounded-full bg-alert" />
@@ -75,30 +85,34 @@ export function TimelineView({ visible }: { visible: ReadonlySet<CalendarId> }) 
   )
 }
 
+/** Height of one lane of bars, in rem. */
+const LANE_REM = 3.75
+
 function TimelineRow({
   id,
   color,
-  entries,
+  bars,
+  lanes,
   years,
-  today,
 }: {
   id: CalendarId
   color: string
-  entries: CallLogEntry[]
+  bars: ReturnType<typeof laneBars>['bars']
+  lanes: number
   years: number[]
-  today: number
 }) {
+  const height = { height: `${lanes * LANE_REM}rem` }
   return (
     <>
-      <p className="flex h-15 items-center gap-2 text-sm font-semibold">
+      <p className="flex items-start gap-2 pt-4.5 text-sm font-semibold" style={height}>
         <span
           aria-hidden="true"
-          className="size-3 shrink-0 rounded-full border-[1.5px] border-ink"
+          className="mt-1 size-3 shrink-0 rounded-full border-[1.5px] border-ink"
           style={{ backgroundColor: color }}
         />
         {careerCalendar.calendars[id]}
       </p>
-      <ul className="relative h-15" aria-label={careerCalendar.calendars[id]}>
+      <ul className="relative" style={height} aria-label={careerCalendar.calendars[id]}>
         {/* Year gridlines. */}
         {years.slice(1).map((y) => (
           <li
@@ -108,19 +122,22 @@ function TimelineRow({
             style={{ left: `${toPercent(y, years)}%` }}
           />
         ))}
-        {entries.map((entry) => {
-          const span = barSpan(entry, today)
+        {bars.map(({ entry, span, lane }) => {
           const left = toPercent(span.start, years)
           const width = toPercent(span.end, years) - left
           return (
             <li
               key={`${entry.year}-${entry.role}`}
-              className="absolute top-1.5"
-              style={{ left: `${left}%`, width: `${width}%` }}
+              className="absolute"
+              style={{
+                left: `${left}%`,
+                width: `${width}%`,
+                top: `calc(${lane * LANE_REM}rem + 0.375rem)`,
+              }}
             >
               <EventButton entry={entry} className="h-12 w-full px-1.5">
                 <span className="line-clamp-2 text-[0.6875rem] leading-tight">
-                  {entry.short ?? entry.role}
+                  {barLabel(entry, span)}
                 </span>
               </EventButton>
               {entry.current && (

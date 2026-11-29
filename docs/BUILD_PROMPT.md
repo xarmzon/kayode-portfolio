@@ -173,7 +173,7 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 | 2023 | Cousant Limited | Consultant Software Developer | Client and admin portals in React and Next.js — 30+ components, 90+ pages |
 | 2022 | Cousant Limited | Consultant (contract) | APIs and admin systems with React, Express and MongoDB on Docker and Nginx |
 | 2022 | Mayovest | Website Developer (current) | Built mayovest.com on WordPress and still looks after it |
-| 2022 | Mayovest | Web Development Trainer | Taught HTML, CSS, JavaScript and React; on a break for now |
+| 2022 | Mayovest | Web Development Trainer | Taught HTML, CSS, JavaScript and React, 2022–2026; paused |
 | 2021 | Naurix Limited | Full-Stack Web Developer | Company site in Next.js — 11 pages, 33 components, on Vercel |
 | 2019 | University of Ilorin | Full-Stack Web Developer | A digital election platform used across faculties, plus a web CBT exam system |
 | 2017 | University of Ilorin | Programming Trainer | Taught C/C++, Fortran, LaTeX and web development, 2017–2021 |
@@ -181,7 +181,7 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 **09 · The classroom**
 
 - University of Ilorin, 2017–2021: taught students to program (C/C++, Fortran, LaTeX, web development).
-- Mayovest, 2022: taught HTML, CSS, JavaScript and React to build interactive websites and apps. On a break from teaching; still the site's web developer.
+- Mayovest, 2022–2026: taught HTML, CSS, JavaScript and React to build interactive websites and apps. Teaching is paused; still the site's web developer.
 - Field manuals: self-contained, single-file HTML developer books.
 - Foundation: B.Sc. Mathematics, University of Ilorin, 2021.
 - No conference-talks card.
@@ -224,7 +224,7 @@ Describe outcomes and approach, never an employer's internal system.
 - Name employers (YALO, Penaid, Cousant, Mayovest). Never name the cooperative client; call it "a cooperative savings platform".
 - No case studies or project write-ups. Say where Kayode works and what he does there; the CV carries the detail.
 - Titles exactly: Full-Stack Lead Developer (YALO), Senior Developer (Penaid), Consultant Software Developer (Cousant), Website Developer · Web Development Trainer (Mayovest).
-- Dates show the start year only, except University of Ilorin teaching (2017–2021).
+- Dates show the start year only, except teaching that ended or paused: University of Ilorin (2017–2021) and Mayovest (2022–2026).
 - Voice: short, energetic sentences; the switchboard and nature metaphors in headings, plain facts in body text.
 
 ## Performance, accessibility and mobile

@@ -75,9 +75,10 @@ describe('content rules', () => {
     ])
   })
 
-  it('shows an end year only for University of Ilorin teaching', () => {
+  it('shows end years only for the teaching roles that ended or paused', () => {
     const withEnd = callLog.filter((e) => e.end !== undefined)
     expect(withEnd.map((e) => `${e.where} ${e.year}–${e.end}`)).toEqual([
+      'Mayovest 2022–2026',
       'University of Ilorin 2017–2021',
     ])
   })
