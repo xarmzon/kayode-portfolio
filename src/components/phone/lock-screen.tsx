@@ -14,7 +14,6 @@ import { formatDuration, useCallSeconds } from '@/lib/call-timer'
 import { useVisited } from '@/lib/visited'
 import { cn } from '@/lib/utils'
 import { CvIcon, RingIcon } from './app-icons'
-import '@/lib/boot'
 
 /** sessionStorage key set once the visitor has unlocked. */
 export const UNLOCKED_KEY = 'kayode:unlocked'
@@ -81,8 +80,6 @@ export function LockScreen() {
     const finish = () => {
       document.documentElement.classList.remove('show-lock')
       setUnlocked(true)
-      // The operator boot was waiting for the lock screen; play it now.
-      window.kayodeBoot?.()
       setLeaving(false)
       setDrag(0)
       // Hand focus to the chapter the visitor just unlocked.
