@@ -23,9 +23,12 @@ describe('searchWork', () => {
     expect(titles).toEqual(expect.arrayContaining(['CRM Widgets', 'Desk']))
   })
 
-  it('finds the Penaid role by its earlier title', () => {
+  it('finds roles by their earlier titles', () => {
     expect(searchWork('software developer').map((r) => r.title)).toContain(
       'Senior Developer · Penaid',
+    )
+    expect(searchWork('frontend developer').map((r) => r.title)).toContain(
+      'Full-Stack Lead Developer · YALO',
     )
   })
 

@@ -163,6 +163,7 @@ export const callLog: CallLogEntry[] = [
     role: 'Full-Stack Lead Developer',
     line: 'Backend and frontend end to end',
     current: true,
+    promotedFrom: { role: 'Frontend Developer', year: 2026 },
     calendar: 'yalo',
     site: 'https://yalo.ng',
   },
