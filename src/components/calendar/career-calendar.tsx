@@ -40,12 +40,12 @@ export function CareerCalendar() {
         route="/calendar"
         tone="paper"
         toolbar={
-          <TabsList className="h-auto w-full justify-between gap-0.5 rounded-pill border-[1.5px] border-ink bg-paper p-0.5 sm:w-fit">
+          <TabsList className="h-auto w-full justify-between gap-0.5 rounded-pill border-[1.5px] border-ink bg-paper p-0.5 group-data-horizontal/tabs:h-auto sm:w-fit">
             {viewOrder.map((v) => (
               <TabsTrigger
                 key={v}
                 value={v}
-                className="min-h-9 flex-1 rounded-pill px-1 font-mono text-[0.625rem] font-semibold tracking-[0.02em] text-ink/70 uppercase hover:text-ink sm:flex-none sm:px-3 sm:text-[0.6875rem] sm:tracking-[0.1em] data-active:bg-ink data-active:text-lime"
+                className="h-auto min-h-9 flex-1 rounded-pill px-1 font-mono text-[0.625rem] font-semibold tracking-[0.02em] text-ink/70 uppercase not-data-active:hover:text-ink sm:flex-none sm:px-3 sm:text-[0.6875rem] sm:tracking-[0.1em] data-active:bg-ink data-active:text-lime data-active:hover:text-lime"
               >
                 {careerCalendar.views[v]}
               </TabsTrigger>
