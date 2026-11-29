@@ -156,6 +156,9 @@ export type TrailMap = z.infer<typeof trailMapSchema>
 
 export const lineWindowSchema = z.object({
   live: z.string(),
+  dialing: z.string(),
+  ringing: z.string(),
+  users: z.string(),
   since: z.string(),
   visit: z.string(),
 })

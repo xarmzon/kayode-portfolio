@@ -400,3 +400,63 @@ html.boot body {
     box-shadow: 0 0 14px var(--signal);
   }
 }
+
+/*
+ * 02–05 · Lines dialing in. The window carries data-dial; `pending` is the
+ * prerendered state, shown as LIVE unless <html> has `motion`, where it
+ * starts at DIALING…. The cable fills with transform only.
+ */
+.dial-label {
+  display: none;
+}
+
+[data-dial='pending'] .dial-live,
+[data-dial='live'] .dial-live,
+[data-dial='dialing'] .dial-dialing,
+[data-dial='ringing'] .dial-ringing {
+  display: inline;
+}
+
+html.motion [data-dial='pending'] .dial-live {
+  display: none;
+}
+
+html.motion [data-dial='pending'] .dial-dialing {
+  display: inline;
+}
+
+.dial-cable {
+  transform: scaleX(1);
+  transition: transform 700ms ease-out;
+}
+
+html.motion [data-dial='pending'] .dial-cable {
+  transform: scaleX(0.05);
+}
+
+[data-dial='dialing'] .dial-cable {
+  transform: scaleX(0.35);
+}
+
+[data-dial='ringing'] .dial-cable {
+  transform: scaleX(0.7);
+}
+
+html.motion [data-dial='pending'] .dial-dot,
+[data-dial='dialing'] .dial-dot {
+  background: var(--muted-dark);
+}
+
+[data-dial='ringing'] .dial-pill {
+  animation: dial-ring 300ms ease-in-out infinite alternate;
+}
+
+[data-dial='live'] .dial-dot {
+  box-shadow: 0 0 0 4px rgb(34 212 107 / 0.3);
+}
+
+@keyframes dial-ring {
+  to {
+    transform: scale(1.06);
+  }
+}
