@@ -16,6 +16,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { ChapterLink } from '@/components/chapter-link'
 import { WorldBackdrop } from '@/components/world/world-backdrop'
+import { ScrollCable } from '@/components/scroll-cable'
 import { OsWindow } from '@/components/os-window'
 import { LineWindow } from '@/components/line-window'
 import { DialToneToggle } from '@/components/dial-tone-toggle'
@@ -35,6 +36,7 @@ export function ChapterPage({ chapter }: { chapter: Chapter }) {
   return (
     <main id="content" className="mx-auto max-w-5xl gutter py-12 md:py-20">
       <WorldBackdrop slug={chapter.slug} />
+      <ScrollCable next={next} />
       {line ? (
         <LineWindow line={line} />
       ) : (

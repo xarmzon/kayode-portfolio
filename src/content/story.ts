@@ -12,6 +12,7 @@ import type {
   PatchPanelCopy,
   PhoneCopy,
   QuickCopy,
+  ScrollCableCopy,
   Ring,
   StatusBar,
   Tool,
@@ -380,4 +381,10 @@ export const patchPanel: PatchPanelCopy = {
   patch: 'Patch {company} through to their users',
   live: 'Live',
   connecting: 'Connecting {company}…',
+}
+
+/** The cable down each chapter. `{chapter}` is the next chapter's number and title. */
+export const scrollCable: ScrollCableCopy = {
+  next: 'Next on the line: {chapter}',
+  end: 'End of the line',
 }
