@@ -9,27 +9,36 @@ import {
   StartScene,
   YaloScene,
 } from './scenes-a'
+import { ClearingScene, MeadowScene, RingsScene, SummitScene, VinesScene } from './scenes-b'
 
-/** Scenes drawn so far. Chapters 06–10 arrive in 2c part B and show their sky until then. */
-const scenes: Partial<Record<ChapterSlug, ComponentType>> = {
+/** One world per chapter. */
+const scenes: Record<ChapterSlug, ComponentType> = {
   start: StartScene,
   roots: RootsScene,
   yalo: YaloScene,
   penaid: PenaidScene,
   river: RiverScene,
   seedbed: SeedbedScene,
+  meadow: MeadowScene,
+  vines: VinesScene,
+  rings: RingsScene,
+  clearing: ClearingScene,
+  summit: SummitScene,
 }
 
-/** The chapter's world, fixed behind the page. Purely decorative. */
+/**
+ * The chapter's world, fixed behind the page. Purely decorative. Its view
+ * transition name lets the browser cross-fade one world into the next.
+ */
 export function WorldBackdrop({ slug }: { slug: ChapterSlug }) {
   const Scene = scenes[slug]
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      className="world-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       style={{ backgroundColor: worldSky[slug] }}
     >
-      {Scene && <Scene />}
+      <Scene />
     </div>
   )
 }

@@ -162,3 +162,58 @@
     opacity: 0.15;
   }
 }
+
+/*
+ * Worlds: parallax and cross-fade. Both are browser-native and cost no JS.
+ * Reduced motion turns both off; phones get no parallax.
+ */
+
+/* Each layer starts pushed down by its depth and rises as the page scrolls. */
+@media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    [data-depth] {
+      animation: world-drift linear both;
+      animation-timeline: scroll(root);
+    }
+    [data-depth='backdrop'] {
+      --drift: 2vh;
+    }
+    [data-depth='far'] {
+      --drift: 5vh;
+    }
+    [data-depth='near'] {
+      --drift: 10vh;
+    }
+  }
+}
+
+@keyframes world-drift {
+  from {
+    transform: translateY(var(--drift, 0));
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* One world cross-fades into the next; the status bar stays put. */
+.world-backdrop {
+  view-transition-name: world;
+}
+
+.status-bar {
+  view-transition-name: status-bar;
+}
+
+::view-transition-old(world),
+::view-transition-new(world) {
+  animation-duration: 600ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
