@@ -169,7 +169,7 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 |---|---|---|---|
 | 2026 | Cousant Limited | Consultant Software Developer | Fundron admin frontend and a Zoho Sigma extension |
 | 2025 | YALO | Full-Stack Lead Developer | Backend and frontend end to end |
-| 2023 | Penaid | Senior Developer | Full-stack across the platform |
+| 2023 | Penaid | Senior Developer (promoted from Software Developer in 2026) | Full-stack across the platform |
 | 2023 | Cousant Limited | Consultant Software Developer | Client and admin portals in React and Next.js — 30+ components, 90+ pages |
 | 2022 | Cousant Limited | Consultant (contract) | APIs and admin systems with React, Express and MongoDB on Docker and Nginx |
 | 2022 | Mayovest | Website Developer (current) | Built mayovest.com on WordPress and still looks after it, with custom plugins for trainee certificates and a video carousel |
@@ -223,7 +223,7 @@ Describe outcomes and approach, never an employer's internal system.
 - **Fine to write:** employer names and their public sites, job titles, years, public tech stacks.
 - Name employers (YALO, Penaid, Cousant, Mayovest). Never name the cooperative client; call it "a cooperative savings platform".
 - No case studies or project write-ups. Say where Kayode works and what he does there; the CV carries the detail.
-- Titles exactly: Full-Stack Lead Developer (YALO), Senior Developer (Penaid), Consultant Software Developer (Cousant), Website Developer · Web Development Trainer (Mayovest).
+- Titles exactly: Full-Stack Lead Developer (YALO), Senior Developer (Penaid; promoted from Software Developer in 2026), Consultant Software Developer (Cousant), Website Developer · Web Development Trainer (Mayovest).
 - Dates show the start year only, except teaching that ended or paused: University of Ilorin (2017–2021) and Mayovest (2022–2026).
 - Voice: short, energetic sentences; the switchboard and nature metaphors in headings, plain facts in body text.
 

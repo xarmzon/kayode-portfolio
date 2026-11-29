@@ -23,6 +23,12 @@ describe('searchWork', () => {
     expect(titles).toEqual(expect.arrayContaining(['CRM Widgets', 'Desk']))
   })
 
+  it('finds the Penaid role by its earlier title', () => {
+    expect(searchWork('software developer').map((r) => r.title)).toContain(
+      'Senior Developer · Penaid',
+    )
+  })
+
   it('needs every word to match, ignoring case and accents', () => {
     expect(searchWork('MAYOVEST plugins').map((r) => r.title)).toEqual([
       'Website Developer · Mayovest',

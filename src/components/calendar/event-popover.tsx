@@ -1,7 +1,7 @@
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import { careerCalendar, type CallLogEntry } from '@/content'
 import { cn } from '@/lib/utils'
-import { calendarRows, yearsLabel } from './timeline'
+import { calendarRows, promotionLabel, yearsLabel } from './timeline'
 
 export function calendarColor(entry: CallLogEntry) {
   return calendarRows.find((r) => r.id === entry.calendar)?.color ?? 'var(--paper)'
@@ -58,6 +58,9 @@ export function EventButton({
             <p className="label text-muted-ink">
               {yearsLabel(entry)} · {entry.where}
             </p>
+            {entry.promotedFrom && (
+              <p className="mt-0.5 text-xs font-semibold text-[#36423A]">{promotionLabel(entry)}</p>
+            )}
           </div>
         </div>
         <p className="text-[#36423A]">{entry.line}</p>

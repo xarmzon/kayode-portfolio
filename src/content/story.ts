@@ -171,6 +171,7 @@ export const callLog: CallLogEntry[] = [
     role: 'Senior Developer',
     line: 'Full-stack across the platform',
     current: true,
+    promotedFrom: { role: 'Software Developer', year: 2026 },
     calendar: 'penaid',
     site: 'https://penaid.co',
   },
@@ -315,6 +316,7 @@ export const careerCalendar: CareerCalendarCopy = {
   visit: 'Visit',
   onTheLineToday: 'On the line today',
   nothingThisYear: 'No new lines this year.',
+  promoted: 'Promoted {year} · from {role}',
 }
 
 /** KayodeOS on phones: the lock screen on / and the home screen on /map. */

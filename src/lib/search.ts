@@ -29,7 +29,14 @@ const index: Entry[] = [
     title: `${e.role} · ${e.where.replace(' Limited', '')}`,
     detail: `${e.year} · ${e.line}`,
     target: { kind: 'calendar' } as const,
-    text: [e.role, e.where, e.line, String(e.year), e.end ? String(e.end) : ''].join(' '),
+    text: [
+      e.role,
+      e.promotedFrom?.role ?? '',
+      e.where,
+      e.line,
+      String(e.year),
+      e.end ? String(e.end) : '',
+    ].join(' '),
   })),
   ...languages.map((l) => ({
     title: l.name,

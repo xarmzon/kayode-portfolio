@@ -57,6 +57,14 @@ export function laneBars(entries: CallLogEntry[], today: number) {
   return { bars, lanes: Math.max(1, laneEnds.length) }
 }
 
+/** "Promoted 2026 · from Software Developer", for roles with a promotion inside them. */
+export function promotionLabel(entry: CallLogEntry) {
+  const p = entry.promotedFrom
+  return p
+    ? careerCalendar.promoted.replace('{year}', String(p.year)).replace('{role}', p.role)
+    : null
+}
+
 /** Bars shorter than this use the role's short label, if it has one. */
 export const SHORT_LABEL_YEARS = 1.5
 
