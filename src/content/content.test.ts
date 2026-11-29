@@ -19,6 +19,7 @@ describe('content schema', () => {
     ['ring', schema.ringSchema, story.ring],
     ['statusBar', schema.statusBarSchema, story.statusBar],
     ['trailMap', schema.trailMapSchema, story.trailMap],
+    ['lineWindow', schema.lineWindowSchema, story.lineWindow],
   ] as const)('%s is valid', (_name, s, data) => {
     expect(() => s.parse(data)).not.toThrow()
   })
@@ -60,6 +61,6 @@ describe('content rules', () => {
     expect(getNeighbours('yalo').prev?.slug).toBe('roots')
     expect(getNeighbours('yalo').next?.slug).toBe('penaid')
     expect(getNeighbours('start').prev).toBeUndefined()
-    expect(getNeighbours('summit').next).toBeUndefined()
+    expect(getNeighbours('mountain').next).toBeUndefined()
   })
 })

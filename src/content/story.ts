@@ -5,6 +5,7 @@ import type {
   Hero,
   Language,
   Line,
+  LineWindowCopy,
   Ring,
   StatusBar,
   Tool,
@@ -50,7 +51,7 @@ export const lines: Line[] = [
   },
   {
     id: 'cousant',
-    chapter: 'seedbed',
+    chapter: 'garden',
     line: 'Line 03',
     company: 'Cousant',
     role: 'Consultant Software Developer',
@@ -234,4 +235,11 @@ export const trailMap: TrailMap = {
   startHere: 'Start here',
   resume: 'Pick up where you left off',
   legend: { visited: 'Visited', here: 'You are here', ahead: 'Not yet' },
+}
+
+/** Labels on the line windows (02, 03, 05). */
+export const lineWindow: LineWindowCopy = {
+  live: 'Live',
+  since: 'since',
+  visit: 'Visit',
 }

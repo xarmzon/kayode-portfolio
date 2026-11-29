@@ -127,7 +127,7 @@ function House({ x, y }: { x: number; y: number }) {
   )
 }
 
-/** 02 · Line 01, YALO — homes in the canopy, wired together. */
+/** 02 · Line 01, YALO — homes in the treetops, wired together. */
 export function YaloScene() {
   return (
     <SceneFrame
@@ -159,7 +159,7 @@ export function YaloScene() {
   )
 }
 
-/** 03 · Line 02, Penaid — old-growth grove with saplings, and a tree of nodes. */
+/** 03 · Line 02, Penaid — old trees with young ones growing, and a tree of nodes. */
 export function PenaidScene() {
   const nodes: [number, number][] = [
     [180, 26],
@@ -284,11 +284,11 @@ export function RiverScene() {
   )
 }
 
-/** 05 · Line 03, Cousant — the seedbed: some work grown, more planted. */
-export function SeedbedScene() {
+/** 05 · Line 03, Cousant — the garden: some work grown, more planted. */
+export function GardenScene() {
   return (
     <SceneFrame
-      sky={worldSky.seedbed}
+      sky={worldSky.garden}
       backdrop={
         <g stroke="#1E4536" strokeWidth="1">
           {[10, 30, 50, 70, 90, 110, 130, 150].map((y) => (

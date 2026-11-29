@@ -140,3 +140,10 @@ export const trailMapSchema = z.object({
   legend: z.object({ visited: z.string(), here: z.string(), ahead: z.string() }),
 })
 export type TrailMap = z.infer<typeof trailMapSchema>
+
+export const lineWindowSchema = z.object({
+  live: z.string(),
+  since: z.string(),
+  visit: z.string(),
+})
+export type LineWindowCopy = z.infer<typeof lineWindowSchema>

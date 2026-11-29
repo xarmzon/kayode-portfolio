@@ -7,8 +7,8 @@ import { CodeText, Pine, Stars } from './shapes'
  * split into backdrop, far and near layers. Code hides in every scene.
  */
 
-/** 06 · The switch room — the language meadow, one flower per language. */
-export function MeadowScene() {
+/** 06 · The switch room — the language field, one flower per language. */
+export function FieldScene() {
   const flowers = [
     { x: 54, y: 54, label: 'TS', color: 'var(--signal)' },
     { x: 138, y: 34, label: 'C#', color: 'var(--lime)' },
@@ -17,7 +17,7 @@ export function MeadowScene() {
   ]
   return (
     <SceneFrame
-      sky={worldSky.meadow}
+      sky={worldSky.field}
       near={
         <>
           <rect x="0" y="124" width="360" height="26" fill="#0D2419" />
@@ -118,8 +118,8 @@ export function RingsScene() {
   )
 }
 
-/** 09 · The classroom — a clearing at dusk, code written in the stars. */
-export function ClearingScene() {
+/** 09 · The classroom — a campfire in the woods at sunset, code written in the stars. */
+export function CampfireScene() {
   const constellation: [number, number][] = [
     [90, 24],
     [130, 40],
@@ -129,7 +129,7 @@ export function ClearingScene() {
   ]
   return (
     <SceneFrame
-      sky={worldSky.clearing}
+      sky={worldSky.campfire}
       backdrop={
         <>
           <Stars points={constellation} />
@@ -166,8 +166,8 @@ export function ClearingScene() {
   )
 }
 
-/** 10 · Ring the line — the summit at sunrise with a signal tower. */
-export function SummitScene() {
+/** 10 · Ring the line — the mountain top at sunrise with a signal tower. */
+export function MountainScene() {
   const ridge = 'M0 150 L70 86 L110 110 L170 54 L230 104 L280 80 L360 130'
   const peaks: [number, number][] = [
     [70, 86],
@@ -178,7 +178,7 @@ export function SummitScene() {
   ]
   return (
     <SceneFrame
-      sky={worldSky.summit}
+      sky={worldSky.mountain}
       backdrop={<circle cx="250" cy="78" r="38" fill="var(--lime)" />}
       near={
         <>

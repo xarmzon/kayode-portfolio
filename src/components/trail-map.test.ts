@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { trailPath } from './trail-map'
 
 describe('trailPath', () => {
-  it('starts at the trailhead and draws one curve per leg', () => {
+  it('starts at the start of the trail and draws one curve per leg', () => {
     const d = trailPath()
     expect(d.startsWith('M70 600')).toBe(true)
     expect(d.match(/ Q /g)).toHaveLength(10)

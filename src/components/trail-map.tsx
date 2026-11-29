@@ -13,12 +13,12 @@ const stops: Record<ChapterSlug, { x: number; y: number }> = {
   yalo: { x: 170, y: 250 },
   penaid: { x: 400, y: 120 },
   river: { x: 560, y: 330 },
-  seedbed: { x: 720, y: 560 },
-  meadow: { x: 880, y: 380 },
+  garden: { x: 720, y: 560 },
+  field: { x: 880, y: 380 },
   vines: { x: 820, y: 130 },
   rings: { x: 1040, y: 200 },
-  clearing: { x: 1100, y: 470 },
-  summit: { x: 1210, y: 640 },
+  campfire: { x: 1100, y: 470 },
+  mountain: { x: 1210, y: 640 },
 }
 
 /** The trail from the first stop through the first `count` stops: one S-curve per leg. */

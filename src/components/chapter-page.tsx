@@ -1,10 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import {
   callLog,
+  chapterPath,
   getNeighbours,
   chipRows,
   classroom,
-  fundron,
   hero,
   languages,
   lines,
@@ -12,44 +12,51 @@ import {
   site,
   tools,
   type Chapter,
-  type Line,
 } from '@/content'
 import { Button } from '@/components/ui/button'
 import { ChapterLink } from '@/components/chapter-link'
 import { WorldBackdrop } from '@/components/world/world-backdrop'
+import { OsWindow } from '@/components/os-window'
+import { LineWindow } from '@/components/line-window'
 
 /**
- * Phase 1: a plain, readable rendering of each chapter straight from content.
- * This is also the no-JavaScript fallback. Worlds and motion arrive in later phases.
+ * A chapter: its world fixed behind, its content in a KayodeOS window, and the
+ * trail links below. Without JavaScript this is still a complete, readable page.
  */
 export function ChapterPage({ chapter }: { chapter: Chapter }) {
   // By slug: after hydration the loader data is a copy, not the same object.
   const { prev, next } = getNeighbours(chapter.slug)
+  const line = lines.find((l) => l.chapter === chapter.slug)
 
   return (
-    <main id="content" className="mx-auto max-w-4xl gutter py-12 md:py-20">
+    <main id="content" className="mx-auto max-w-5xl gutter py-12 md:py-20">
       <WorldBackdrop slug={chapter.slug} />
-      {/* Solid panel keeps text readable over any world. Phase 3 turns it into a line window. */}
-      <div className="rounded-xl bg-ink/90 p-6 shadow-window ring-1 ring-rule md:p-10">
-        <p className="label text-lime">
-          Chapter {chapter.number} · {chapter.title}
-        </p>
-        <ChapterBody chapter={chapter} />
-        <nav aria-label="Chapters" className="mt-16 flex justify-between gap-4 label">
-          {prev ? (
-            <ChapterLink slug={prev.slug} className="py-3 hover:text-lime">
-              ← {prev.number} {prev.title}
-            </ChapterLink>
-          ) : (
-            <span />
-          )}
-          {next && (
-            <ChapterLink slug={next.slug} className="py-3 text-right hover:text-lime">
-              {next.number} {next.title} →
-            </ChapterLink>
-          )}
-        </nav>
-      </div>
+      {line ? (
+        <LineWindow line={line} />
+      ) : (
+        <OsWindow title={`${chapter.number} · ${chapter.title}`} route={chapterPath(chapter.slug)}>
+          <div className="p-6 md:p-10">
+            <ChapterBody chapter={chapter} />
+          </div>
+        </OsWindow>
+      )}
+      <nav
+        aria-label="Chapters"
+        className="mt-6 flex justify-between gap-4 rounded-pill bg-ink/90 px-5 label ring-1 ring-rule"
+      >
+        {prev ? (
+          <ChapterLink slug={prev.slug} className="py-3 hover:text-lime">
+            ← {prev.number} {prev.title}
+          </ChapterLink>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <ChapterLink slug={next.slug} className="py-3 text-right hover:text-lime">
+            {next.number} {next.title} →
+          </ChapterLink>
+        )}
+      </nav>
     </main>
   )
 }
@@ -84,10 +91,9 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
       )
     case 'yalo':
     case 'penaid':
-    case 'seedbed': {
-      const line = lines.find((l) => l.chapter === chapter.slug)
-      return line ? <LineSection line={line} /> : null
-    }
+    case 'garden':
+      // Rendered by LineWindow in ChapterPage.
+      return null
     case 'river':
       return (
         <section className="mt-4">
@@ -95,7 +101,7 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
           <p className="mt-4 label text-muted-dark">USERS · ··· · ··· · BUSINESS</p>
         </section>
       )
-    case 'meadow':
+    case 'field':
       return (
         <section className="mt-4">
           <h1 className="font-display text-h2">Four languages, and what each was used for.</h1>
@@ -167,7 +173,7 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
           </Link>
         </section>
       )
-    case 'clearing':
+    case 'campfire':
       return (
         <section className="mt-4">
           <h1 className="font-display text-h2">{classroom.heading}</h1>
@@ -182,7 +188,7 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
           <p className="mt-6">Foundation: {classroom.foundation}</p>
         </section>
       )
-    case 'summit':
+    case 'mountain':
       return (
         <section className="mt-4">
           <h1 className="font-display text-h2">{ring.heading}</h1>
@@ -227,48 +233,4 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
         </section>
       )
   }
-}
-
-function LineSection({ line }: { line: Line }) {
-  const [before, after] = line.body.split('{fundron}')
-  return (
-    <section className="mt-4">
-      <p className="label text-muted-dark">
-        {line.line} · {line.company} · {line.role} · since {line.since}
-      </p>
-      {line.kicker && <p className="mt-4 text-muted-dark">{line.kicker}</p>}
-      <h1 className="mt-3 font-display text-h2">{line.heading}</h1>
-      <p className="mt-6 max-w-2xl">
-        {before}
-        {after !== undefined && (
-          <>
-            <a href={fundron.href} className="underline">
-              {fundron.label}
-            </a>
-            {after}
-          </>
-        )}
-      </p>
-      {line.tags.length > 0 && (
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {line.tags.map((tag) => (
-            <li key={tag} className="rounded-pill bg-panel px-3 py-1 font-mono text-xs">
-              {tag}
-            </li>
-          ))}
-        </ul>
-      )}
-      {line.action ? (
-        <a href={line.action.href} className="mt-6 inline-block py-3 underline">
-          {line.action.label}
-        </a>
-      ) : (
-        line.site && (
-          <a href={line.site} className="mt-6 inline-block py-3 underline">
-            {new URL(line.site).host}
-          </a>
-        )
-      )}
-    </section>
-  )
 }
