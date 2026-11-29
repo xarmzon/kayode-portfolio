@@ -147,3 +147,18 @@
     padding-inline: 2rem;
   }
 }
+
+/* 00 · Fireflies blink on and off like bits; each one is offset by its delay. */
+.firefly {
+  animation: firefly-blink 2.4s steps(1, end) infinite;
+}
+
+@keyframes firefly-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}

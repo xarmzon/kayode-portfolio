@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import {
   callLog,
-  chapters,
+  getNeighbours,
   chipRows,
   classroom,
   fundron,
@@ -16,36 +16,40 @@ import {
 } from '@/content'
 import { Button } from '@/components/ui/button'
 import { ChapterLink } from '@/components/chapter-link'
+import { WorldBackdrop } from '@/components/world/world-backdrop'
 
 /**
  * Phase 1: a plain, readable rendering of each chapter straight from content.
  * This is also the no-JavaScript fallback. Worlds and motion arrive in later phases.
  */
 export function ChapterPage({ chapter }: { chapter: Chapter }) {
-  const index = chapters.indexOf(chapter)
-  const prev = chapters[index - 1]
-  const next = chapters[index + 1]
+  // By slug: after hydration the loader data is a copy, not the same object.
+  const { prev, next } = getNeighbours(chapter.slug)
 
   return (
     <main id="content" className="mx-auto max-w-4xl gutter py-12 md:py-20">
-      <p className="label text-lime">
-        Chapter {chapter.number} · {chapter.title}
-      </p>
-      <ChapterBody chapter={chapter} />
-      <nav aria-label="Chapters" className="mt-16 flex justify-between gap-4 label">
-        {prev ? (
-          <ChapterLink slug={prev.slug} className="py-3 hover:text-lime">
-            ← {prev.number} {prev.title}
-          </ChapterLink>
-        ) : (
-          <span />
-        )}
-        {next && (
-          <ChapterLink slug={next.slug} className="py-3 text-right hover:text-lime">
-            {next.number} {next.title} →
-          </ChapterLink>
-        )}
-      </nav>
+      <WorldBackdrop slug={chapter.slug} />
+      {/* Solid panel keeps text readable over any world. Phase 3 turns it into a line window. */}
+      <div className="rounded-xl bg-ink/90 p-6 shadow-window ring-1 ring-rule md:p-10">
+        <p className="label text-lime">
+          Chapter {chapter.number} · {chapter.title}
+        </p>
+        <ChapterBody chapter={chapter} />
+        <nav aria-label="Chapters" className="mt-16 flex justify-between gap-4 label">
+          {prev ? (
+            <ChapterLink slug={prev.slug} className="py-3 hover:text-lime">
+              ← {prev.number} {prev.title}
+            </ChapterLink>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <ChapterLink slug={next.slug} className="py-3 text-right hover:text-lime">
+              {next.number} {next.title} →
+            </ChapterLink>
+          )}
+        </nav>
+      </div>
     </main>
   )
 }
