@@ -4,6 +4,7 @@ import { site } from '@/content'
 import { SiteNav } from '@/components/site-nav'
 import { CallStatusBar } from '@/components/call-status-bar'
 import { LOCK_SCREEN_SCRIPT } from '@/components/phone/lock-screen'
+import { BOOT_SCRIPT } from '@/lib/boot'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -35,6 +36,7 @@ function RootDocument({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LOCK_SCREEN_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>

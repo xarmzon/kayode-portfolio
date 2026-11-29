@@ -255,3 +255,81 @@ html.show-lock .lock-screen {
 html.show-lock body {
   overflow: hidden;
 }
+
+/*
+ * 00 · Operator boot. Shown only while <html> has `boot` (see BOOT_SCRIPT).
+ * Jacks light left to right, KAYODE types in, then the screen fades out.
+ * Desktop runs 1.2s; phones scale every time by --k to 0.9s.
+ */
+.boot-screen {
+  display: none;
+  --k: 1;
+}
+
+@media (width < 48rem) {
+  .boot-screen {
+    --k: 0.75;
+  }
+}
+
+html.boot .boot-screen {
+  display: flex;
+  animation: boot-out calc(200ms * var(--k)) ease-in calc(1000ms * var(--k)) forwards;
+}
+
+html.boot .boot-jack {
+  animation: boot-jack calc(120ms * var(--k)) ease-out calc((40ms * var(--i)) * var(--k)) both;
+}
+
+/* Each letter takes no width until it is typed, so the caret moves with the text. */
+.boot-letter {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+html.boot .boot-letter {
+  animation: boot-type 1ms linear calc((450ms + 80ms * var(--i)) * var(--k)) both;
+}
+
+html.boot .boot-caret {
+  animation: boot-blink calc(250ms * var(--k)) steps(1) infinite;
+}
+
+@keyframes boot-jack {
+  from {
+    background: transparent;
+    border-color: var(--rule);
+  }
+  to {
+    background: var(--signal);
+    border-color: var(--signal);
+    box-shadow: 0 0 12px var(--signal);
+  }
+}
+
+@keyframes boot-type {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 1.2em;
+  }
+}
+
+@keyframes boot-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes boot-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+html.boot body {
+  overflow: hidden;
+}
