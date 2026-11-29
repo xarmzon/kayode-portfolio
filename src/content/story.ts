@@ -1,5 +1,6 @@
 import type {
   CallLogEntry,
+  CareerCalendarCopy,
   ChipRow,
   Classroom,
   Hero,
@@ -145,6 +146,8 @@ export const callLog: CallLogEntry[] = [
     role: 'Consultant Software Developer',
     line: 'Fundron admin frontend and a Zoho Sigma extension',
     current: true,
+    calendar: 'cousant',
+    short: 'Consultant',
   },
   {
     year: 2025,
@@ -152,6 +155,8 @@ export const callLog: CallLogEntry[] = [
     role: 'Full-Stack Lead Developer',
     line: 'Backend and frontend end to end',
     current: true,
+    calendar: 'yalo',
+    site: 'https://yalo.ng',
   },
   {
     year: 2023,
@@ -159,42 +164,57 @@ export const callLog: CallLogEntry[] = [
     role: 'Senior Developer',
     line: 'Full-stack across the platform',
     current: true,
+    calendar: 'penaid',
+    site: 'https://penaid.co',
   },
   {
     year: 2023,
     where: 'Cousant Limited',
     role: 'Consultant Software Developer',
     line: 'Client and admin portals in React and Next.js — 30+ components, 90+ pages',
+    calendar: 'cousant',
+    short: 'Consultant',
   },
   {
     year: 2022,
     where: 'Cousant Limited',
     role: 'Consultant (contract)',
     line: 'APIs and admin systems with React, Express and MongoDB on Docker and Nginx',
+    calendar: 'cousant',
+    short: 'Contract',
   },
   {
     year: 2022,
     where: 'Mayovest',
     role: 'Website Developer · Web Development Trainer',
     line: 'Built mayovest.com on WordPress; teaches HTML, CSS, JavaScript and React',
+    calendar: 'teaching',
+    site: 'https://mayovest.com',
+    short: 'Web trainer',
   },
   {
     year: 2021,
     where: 'Naurix Limited',
     role: 'Full-Stack Web Developer',
     line: 'Company site in Next.js — 11 pages, 33 components, on Vercel',
+    calendar: 'builds',
+    short: 'Web developer',
   },
   {
     year: 2019,
     where: 'University of Ilorin',
     role: 'Full-Stack Web Developer',
     line: 'A digital election platform used across faculties, plus a web CBT exam system',
+    calendar: 'builds',
+    short: 'Web developer',
   },
   {
     year: 2017,
     where: 'University of Ilorin',
     role: 'Programming Trainer',
     line: 'Taught C/C++, Fortran, LaTeX and web development, 2017–2021',
+    calendar: 'teaching',
+    end: 2021,
   },
 ]
 
@@ -255,3 +275,25 @@ export const lineWindow: LineWindowCopy = {
 
 /** Marks roles Kayode still holds. */
 export const now: Now = { label: 'Now' }
+
+/** /calendar, the Career Calendar app. */
+export const careerCalendar: CareerCalendarCopy = {
+  title: 'Career Calendar',
+  heading: 'Every line I’ve patched',
+  views: { day: 'Day', week: 'Week', month: 'Month', year: 'Year', timeline: 'Timeline' },
+  today: 'Today',
+  bookCall: 'Book a call',
+  myCalendars: 'My calendars',
+  calendars: {
+    yalo: 'YALO',
+    penaid: 'Penaid',
+    cousant: 'Cousant',
+    teaching: 'Teaching',
+    builds: 'Builds',
+  },
+  now: 'Now',
+  since: 'Since',
+  visit: 'Visit',
+  onTheLineToday: 'On the line today',
+  nothingThisYear: 'No new lines this year.',
+}

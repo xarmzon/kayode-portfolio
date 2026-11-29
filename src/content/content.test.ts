@@ -21,6 +21,7 @@ describe('content schema', () => {
     ['trailMap', schema.trailMapSchema, story.trailMap],
     ['lineWindow', schema.lineWindowSchema, story.lineWindow],
     ['now', schema.nowSchema, story.now],
+    ['careerCalendar', schema.careerCalendarSchema, story.careerCalendar],
   ] as const)('%s is valid', (_name, s, data) => {
     expect(() => s.parse(data)).not.toThrow()
   })
@@ -70,6 +71,13 @@ describe('content rules', () => {
       'Cousant Limited 2026',
       'YALO 2025',
       'Penaid 2023',
+    ])
+  })
+
+  it('shows an end year only for University of Ilorin teaching', () => {
+    const withEnd = callLog.filter((e) => e.end !== undefined)
+    expect(withEnd.map((e) => `${e.where} ${e.year}–${e.end}`)).toEqual([
+      'University of Ilorin 2017–2021',
     ])
   })
 })

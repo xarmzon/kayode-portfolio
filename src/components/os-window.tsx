@@ -32,6 +32,8 @@ type Props = {
   /** The page's route, shown at the right of the title bar. */
   route: string
   tone?: WindowTone
+  /** Controls shown at the right of the title bar, in place of the route. */
+  toolbar?: ReactNode
   className?: string
   children: ReactNode
 }
@@ -40,25 +42,35 @@ type Props = {
  * A KayodeOS window: three title-bar dots, a title and the route. Every card
  * on the site is one of these.
  */
-export function OsWindow({ title, route, tone = 'dark', className, children }: Props) {
+export function OsWindow({ title, route, tone = 'dark', toolbar, className, children }: Props) {
   const t = tones[tone]
   return (
     <article
       className={cn('overflow-hidden rounded-[1.625rem] shadow-window', t.window, className)}
     >
-      <div className={cn('flex items-center gap-3 border-b-[1.5px] px-4 py-3 md:px-5', t.bar)}>
+      <div
+        className={cn(
+          'flex flex-wrap items-center gap-3 border-b-[1.5px] px-4 py-3 md:px-5',
+          t.bar,
+        )}
+      >
         <span aria-hidden="true" className="flex shrink-0 gap-1.75">
           <span className="size-3 rounded-full bg-alert" />
           <span className="size-3 rounded-full bg-lime ring-1 ring-ink/10" />
           <span className="size-3 rounded-full bg-signal" />
         </span>
         <span className="min-w-0 truncate text-sm font-bold">{title}</span>
-        <span
-          className={cn('ml-auto hidden shrink-0 label normal-case sm:inline', t.route)}
-          translate="no"
-        >
-          {route}
-        </span>
+        {toolbar ? (
+          // On phones the toolbar takes its own row under the title.
+          <div className="min-w-0 basis-full sm:ml-auto sm:basis-auto">{toolbar}</div>
+        ) : (
+          <span
+            className={cn('ml-auto hidden shrink-0 label normal-case sm:inline', t.route)}
+            translate="no"
+          >
+            {route}
+          </span>
+        )}
       </div>
       {children}
     </article>
