@@ -172,7 +172,8 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 | 2023 | Penaid | Senior Developer | Full-stack across the platform |
 | 2023 | Cousant Limited | Consultant Software Developer | Client and admin portals in React and Next.js — 30+ components, 90+ pages |
 | 2022 | Cousant Limited | Consultant (contract) | APIs and admin systems with React, Express and MongoDB on Docker and Nginx |
-| 2022 | Mayovest | Website Developer · Web Development Trainer | Built mayovest.com on WordPress; teaches HTML, CSS, JavaScript and React |
+| 2022 | Mayovest | Website Developer (current) | Built mayovest.com on WordPress and still looks after it |
+| 2022 | Mayovest | Web Development Trainer | Taught HTML, CSS, JavaScript and React; on a break for now |
 | 2021 | Naurix Limited | Full-Stack Web Developer | Company site in Next.js — 11 pages, 33 components, on Vercel |
 | 2019 | University of Ilorin | Full-Stack Web Developer | A digital election platform used across faculties, plus a web CBT exam system |
 | 2017 | University of Ilorin | Programming Trainer | Taught C/C++, Fortran, LaTeX and web development, 2017–2021 |
@@ -180,7 +181,7 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 **09 · The classroom**
 
 - University of Ilorin, 2017–2021: taught students to program (C/C++, Fortran, LaTeX, web development).
-- Mayovest, since 2022: built mayovest.com on WordPress; teaches HTML, CSS, JavaScript and React to build interactive websites and apps.
+- Mayovest, 2022: taught HTML, CSS, JavaScript and React to build interactive websites and apps. On a break from teaching; still the site's web developer.
 - Field manuals: self-contained, single-file HTML developer books.
 - Foundation: B.Sc. Mathematics, University of Ilorin, 2021.
 - No conference-talks card.

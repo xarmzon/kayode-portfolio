@@ -53,7 +53,7 @@ export function CareerCalendar() {
           </TabsList>
         }
       >
-        <div className="grid md:grid-cols-[14rem_minmax(0,1fr)]">
+        <div className="grid md:grid-cols-[12rem_minmax(0,1fr)]">
           <Sidebar visible={visible} onToggle={toggle} />
           <div className="min-w-0 bg-white p-4 md:p-5">
             <Suspense fallback={<p className="label text-muted-ink">…</p>}>
@@ -112,11 +112,15 @@ function Sidebar({
               />
               <span
                 aria-hidden="true"
-                className="flex size-4 items-center justify-center rounded border-[1.5px] border-ink text-[0.625rem] leading-none peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
-                style={{ backgroundColor: visible.has(row.id) ? row.color : 'transparent' }}
+                className="flex size-4 items-center justify-center rounded border-[1.5px] border-ink text-[0.625rem] leading-none text-paper peer-checked:bg-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
               >
                 {visible.has(row.id) ? '✓' : ''}
               </span>
+              <span
+                aria-hidden="true"
+                className="size-2.5 rounded-full border border-ink"
+                style={{ backgroundColor: row.color }}
+              />
               {careerCalendar.calendars[row.id]}
             </label>
           ))}

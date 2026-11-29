@@ -186,8 +186,18 @@ export const callLog: CallLogEntry[] = [
   {
     year: 2022,
     where: 'Mayovest',
-    role: 'Website Developer · Web Development Trainer',
-    line: 'Built mayovest.com on WordPress; teaches HTML, CSS, JavaScript and React',
+    role: 'Website Developer',
+    line: 'Built mayovest.com on WordPress and still looks after it',
+    current: true,
+    calendar: 'builds',
+    site: 'https://mayovest.com',
+    short: 'Website',
+  },
+  {
+    year: 2022,
+    where: 'Mayovest',
+    role: 'Web Development Trainer',
+    line: 'Taught HTML, CSS, JavaScript and React; on a break for now',
     calendar: 'teaching',
     site: 'https://mayovest.com',
     short: 'Web trainer',
@@ -227,8 +237,8 @@ export const classroom: Classroom = {
       body: 'Taught students to program: C/C++, Fortran, LaTeX and web development.',
     },
     {
-      title: 'Mayovest, since 2022',
-      body: 'Built mayovest.com on WordPress; teaches HTML, CSS, JavaScript and React to build interactive websites and apps.',
+      title: 'Mayovest, 2022',
+      body: 'Taught HTML, CSS, JavaScript and React to build interactive websites and apps. On a break from teaching; still the site’s web developer.',
     },
     {
       title: 'Field manuals',

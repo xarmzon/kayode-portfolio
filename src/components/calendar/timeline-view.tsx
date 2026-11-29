@@ -33,7 +33,7 @@ export function TimelineView({ visible }: { visible: ReadonlySet<CalendarId> }) 
       </p>
 
       <div className="mt-4 overflow-x-auto pb-2">
-        <div className="grid min-w-[44rem] grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3">
+        <div className="grid min-w-[44rem] grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3">
           <span />
           <ol className="relative flex border-b-[1.5px] border-[#D3DAC6]" aria-hidden="true">
             {years.map((y) => (
@@ -93,7 +93,7 @@ function TimelineRow({
       <p className="flex h-15 items-center gap-2 text-sm font-semibold">
         <span
           aria-hidden="true"
-          className="size-3 shrink-0 rounded-[3px] border-[1.5px] border-ink"
+          className="size-3 shrink-0 rounded-full border-[1.5px] border-ink"
           style={{ backgroundColor: color }}
         />
         {careerCalendar.calendars[id]}
@@ -115,20 +115,20 @@ function TimelineRow({
           return (
             <li
               key={`${entry.year}-${entry.role}`}
-              className="@container absolute top-1.5"
+              className="absolute top-1.5"
               style={{ left: `${left}%`, width: `${width}%` }}
             >
-              <EventButton entry={entry} className="h-12 w-full gap-1 px-1.5">
+              <EventButton entry={entry} className="h-12 w-full px-1.5">
                 <span className="line-clamp-2 text-[0.6875rem] leading-tight">
                   {entry.short ?? entry.role}
                 </span>
-                {entry.current && (
-                  // Only where it fits; the bar touching the red line already says "now".
-                  <span className="ml-auto hidden shrink-0 rounded-pill bg-ink px-1.5 py-0.5 label text-lime @[9rem]:inline">
-                    {careerCalendar.now}
-                  </span>
-                )}
               </EventButton>
+              {entry.current && (
+                // A tag on the bar's corner, so it never takes room from the label.
+                <span className="pointer-events-none absolute -top-2 right-1.5 rounded-pill bg-ink px-1.5 py-px label text-[0.5625rem] text-lime">
+                  {careerCalendar.now}
+                </span>
+              )}
             </li>
           )
         })}

@@ -16,7 +16,7 @@ export const Route = createFileRoute('/calendar')({
 
 function CalendarPage() {
   return (
-    <main id="content" className="mx-auto max-w-6xl gutter py-12 md:py-20">
+    <main id="content" className="mx-auto max-w-7xl gutter py-12 md:py-20">
       <WorldBackdrop slug="rings" />
       <h1 className="sr-only">{careerCalendar.title}</h1>
       <CareerCalendar />
