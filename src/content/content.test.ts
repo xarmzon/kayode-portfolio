@@ -65,7 +65,11 @@ describe('content rules', () => {
     expect(getNeighbours('mountain').next).toBeUndefined()
   })
 
-  it('marks YALO and Penaid as current roles', () => {
-    expect(callLog.filter((e) => e.current).map((e) => e.where)).toEqual(['YALO', 'Penaid'])
+  it('marks Cousant (2026), YALO and Penaid as current roles', () => {
+    expect(callLog.filter((e) => e.current).map((e) => `${e.where} ${e.year}`)).toEqual([
+      'Cousant Limited 2026',
+      'YALO 2025',
+      'Penaid 2023',
+    ])
   })
 })

@@ -144,6 +144,7 @@ export const callLog: CallLogEntry[] = [
     where: 'Cousant Limited',
     role: 'Consultant Software Developer',
     line: 'Fundron admin frontend and a Zoho Sigma extension',
+    current: true,
   },
   {
     year: 2025,
