@@ -2,7 +2,7 @@
 export const BOOTED_KEY = 'kayode:booted'
 
 /** How long the boot can stay up, in ms, before it clears itself (CSS ends it sooner). */
-export const BOOT_MAX_MS = 1400
+export const BOOT_MAX_MS = 2600
 
 /**
  * Runs in <head> after the lock screen script. On the first visit to / in a
