@@ -18,6 +18,7 @@ import { ChapterLink } from '@/components/chapter-link'
 import { WorldBackdrop } from '@/components/world/world-backdrop'
 import { OsWindow } from '@/components/os-window'
 import { LineWindow } from '@/components/line-window'
+import { DialToneToggle } from '@/components/dial-tone-toggle'
 import { NowBadge } from '@/components/now-badge'
 
 /**
@@ -87,6 +88,9 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
             >
               {hero.actions.secondary}
             </Button>
+          </div>
+          <div className="mt-4">
+            <DialToneToggle />
           </div>
         </section>
       )

@@ -1,4 +1,5 @@
 import type {
+  BootCopy,
   CallLogEntry,
   CareerCalendarCopy,
   ChipRow,
@@ -355,4 +356,13 @@ export const quick: QuickCopy = {
   stack: ['TypeScript', 'C#', 'Go', 'Deluge', 'Angular', 'React', 'AWS'],
   allRoles: 'Every role, newest first',
   actions: { cv: 'Download CV', ring: 'Ring the line', walk: 'Walk the trail' },
+}
+
+/** Chapter 00's operator boot and its dial tone. */
+export const boot: BootCopy = {
+  name: 'KAYODE',
+  hint: 'Tap or press any key to connect',
+  dialTone: 'Dial tone',
+  dialToneOn: 'On',
+  dialToneOff: 'Off',
 }

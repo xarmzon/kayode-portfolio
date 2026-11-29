@@ -237,3 +237,12 @@ export const quickSchema = z.object({
   actions: z.object({ cv: z.string(), ring: z.string(), walk: z.string() }),
 })
 export type QuickCopy = z.infer<typeof quickSchema>
+
+export const bootSchema = z.object({
+  name: z.string(),
+  hint: z.string(),
+  dialTone: z.string(),
+  dialToneOn: z.string(),
+  dialToneOff: z.string(),
+})
+export type BootCopy = z.infer<typeof bootSchema>
