@@ -7,9 +7,9 @@ import {
   chipRows,
   classroom,
   hero,
-  languages,
   lines,
   ring,
+  switchRoom,
   river,
   site,
   tools,
@@ -32,6 +32,9 @@ const PatchPanel = lazy(() =>
 )
 const HoldToDial = lazy(() =>
   import('@/components/hold-to-dial').then((m) => ({ default: m.HoldToDial })),
+)
+const LanguageSlider = lazy(() =>
+  import('@/components/language-slider').then((m) => ({ default: m.LanguageSlider })),
 )
 const RiverLauncher = lazy(() =>
   import('@/components/river/river-launcher').then((m) => ({ default: m.RiverLauncher })),
@@ -136,29 +139,16 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
     case 'field':
       return (
         <section className="mt-4">
-          <h1 className="font-display text-h2">Four languages, and what each was used for.</h1>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {languages.map((lang) => (
-              <article key={lang.name} className="min-w-0 rounded-xl bg-panel p-6 shadow-window">
-                <h2 className="font-display text-2xl">{lang.name}</h2>
-                <p className="mt-1 label text-muted-dark">{lang.usedAt.join(' · ')}</p>
-                <ul className="mt-4 list-disc space-y-1 pl-5">
-                  {lang.uses.map((use) => (
-                    <li key={use}>{use}</li>
-                  ))}
-                </ul>
-                <pre className="mt-4 overflow-x-auto font-mono text-sm text-lime">
-                  <code>{lang.snippet}</code>
-                </pre>
-              </article>
-            ))}
-          </div>
+          <h1 className="font-display text-h2">{switchRoom.heading}</h1>
+          <Suspense fallback={null}>
+            <LanguageSlider />
+          </Suspense>
         </section>
       )
     case 'vines':
       return (
         <section className="mt-4">
-          <h1 className="font-display text-h2">The toolkit, each with its use.</h1>
+          <h1 className="font-display text-h2">{switchRoom.toolkitHeading}</h1>
           <dl className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {tools.map((tool) => (
               <div key={tool.name}>

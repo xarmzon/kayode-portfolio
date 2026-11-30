@@ -16,6 +16,7 @@ import type {
   ScrollCableCopy,
   Ring,
   StatusBar,
+  SwitchRoomCopy,
   Tool,
   TrailMap,
 } from './schema'
@@ -412,4 +413,13 @@ export const river: RiverCopy = {
   delivered: '{n} delivered',
   lit: 'Line 03 is lit',
   onward: 'On to Cousant',
+}
+
+/** Chapters 06 (languages) and 07 (toolkit). */
+export const switchRoom: SwitchRoomCopy = {
+  heading: 'Four languages, and what each was used for.',
+  pluggedIn: 'Plugged in',
+  previous: 'Previous language',
+  next: 'Next language',
+  toolkitHeading: 'The toolkit, each with its use.',
 }

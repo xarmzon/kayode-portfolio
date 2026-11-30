@@ -514,3 +514,36 @@ html.motion .calm-only {
 .hold-dial-plate {
   transform: rotate(calc(var(--dial-p) * 280deg));
 }
+
+/*
+ * 06 · The plugged-in language types its snippet, one character per step.
+ * Without `motion` (reduced motion, no JS) the snippet simply shows in full.
+ */
+.type-snippet {
+  display: inline-block;
+  white-space: pre;
+}
+
+html.motion .type-snippet.is-typing {
+  overflow: hidden;
+  vertical-align: bottom;
+  border-right: 2px solid var(--lime);
+  animation:
+    type-snippet calc(var(--n) * 40ms) steps(var(--n)) both,
+    type-caret 600ms steps(1) infinite;
+}
+
+@keyframes type-snippet {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: calc(var(--n) * 1ch);
+  }
+}
+
+@keyframes type-caret {
+  50% {
+    border-color: transparent;
+  }
+}

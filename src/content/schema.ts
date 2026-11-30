@@ -287,3 +287,12 @@ export const riverSchema = z.object({
   onward: z.string(),
 })
 export type RiverCopy = z.infer<typeof riverSchema>
+
+export const switchRoomSchema = z.object({
+  heading: z.string(),
+  pluggedIn: z.string(),
+  previous: z.string(),
+  next: z.string(),
+  toolkitHeading: z.string(),
+})
+export type SwitchRoomCopy = z.infer<typeof switchRoomSchema>
