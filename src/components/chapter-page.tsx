@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Link } from '@tanstack/react-router'
 import {
   callLog,
@@ -18,13 +19,20 @@ import { Button } from '@/components/ui/button'
 import { ChapterLink } from '@/components/chapter-link'
 import { WorldBackdrop } from '@/components/world/world-backdrop'
 import { ScrollCable } from '@/components/scroll-cable'
-import { RiverLauncher } from '@/components/river/river-launcher'
 import { OsWindow } from '@/components/os-window'
 import { LineWindow } from '@/components/line-window'
 import { DialToneToggle } from '@/components/dial-tone-toggle'
-import { PatchPanel } from '@/components/patch-panel/patch-panel'
 import { promotionLabel } from '@/components/calendar/timeline'
 import { NowBadge } from '@/components/now-badge'
+
+// Widgets that live on one chapter each load on their own. Their HTML is
+// prerendered, so they show at first paint; other chapters skip their code.
+const PatchPanel = lazy(() =>
+  import('@/components/patch-panel/patch-panel').then((m) => ({ default: m.PatchPanel })),
+)
+const RiverLauncher = lazy(() =>
+  import('@/components/river/river-launcher').then((m) => ({ default: m.RiverLauncher })),
+)
 
 /**
  * A chapter: its world fixed behind, its content in a KayodeOS window, and the
@@ -98,7 +106,11 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
           <div className="mt-4">
             <DialToneToggle />
           </div>
-          {chapter.slug === 'roots' && <PatchPanel />}
+          {chapter.slug === 'roots' && (
+            <Suspense fallback={null}>
+              <PatchPanel />
+            </Suspense>
+          )}
         </section>
       )
     case 'yalo':
@@ -112,7 +124,9 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
           <h1 className="font-display text-h2">{river.heading}</h1>
           <p className="mt-3 max-w-2xl text-muted-dark">{river.intro}</p>
           <div className="mt-6">
-            <RiverLauncher />
+            <Suspense fallback={null}>
+              <RiverLauncher />
+            </Suspense>
           </div>
         </section>
       )
