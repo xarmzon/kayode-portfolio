@@ -27,6 +27,7 @@ describe('content schema', () => {
     ['boot', schema.bootSchema, story.boot],
     ['patchPanel', schema.patchPanelSchema, story.patchPanel],
     ['scrollCable', schema.scrollCableSchema, story.scrollCable],
+    ['river', schema.riverSchema, story.river],
   ] as const)('%s is valid', (_name, s, data) => {
     expect(() => s.parse(data)).not.toThrow()
   })

@@ -460,3 +460,8 @@ html.motion [data-dial='pending'] .dial-dot,
     transform: scale(1.06);
   }
 }
+
+/* 04 · The business bank glows once a packet lands. */
+.river-bank-lit {
+  filter: drop-shadow(0 0 10px var(--signal));
+}

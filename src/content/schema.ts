@@ -268,3 +268,16 @@ export type PatchPanelCopy = z.infer<typeof patchPanelSchema>
 
 export const scrollCableSchema = z.object({ next: z.string(), end: z.string() })
 export type ScrollCableCopy = z.infer<typeof scrollCableSchema>
+
+export const riverSchema = z.object({
+  heading: z.string(),
+  intro: z.string(),
+  stops: z.array(z.string()).length(4),
+  send: z.string(),
+  next: z.string(),
+  note: z.string(),
+  delivered: z.string(),
+  lit: z.string(),
+  onward: z.string(),
+})
+export type RiverCopy = z.infer<typeof riverSchema>
