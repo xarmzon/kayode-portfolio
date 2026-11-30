@@ -12,6 +12,7 @@ import type {
   PatchPanelCopy,
   PhoneCopy,
   QuickCopy,
+  RiverCopy,
   ScrollCableCopy,
   Ring,
   StatusBar,
@@ -391,4 +392,18 @@ export const patchPanel: PatchPanelCopy = {
 export const scrollCable: ScrollCableCopy = {
   next: 'Next on the line: {chapter}',
   end: 'End of the line',
+}
+
+/** Chapter 04's river toy. `{n}` is a count. */
+export const river: RiverCopy = {
+  heading: 'Send a packet',
+  intro:
+    'A breather between lines: drop a packet in and watch it ride from the users to the business.',
+  stops: ['Users', '···', '···', 'Business'],
+  send: 'Send a packet',
+  next: 'Next stop',
+  note: 'Every packet lands once',
+  delivered: '{n} delivered',
+  lit: 'Line 03 is lit',
+  onward: 'On to Cousant',
 }

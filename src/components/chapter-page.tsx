@@ -9,6 +9,7 @@ import {
   languages,
   lines,
   ring,
+  river,
   site,
   tools,
   type Chapter,
@@ -17,6 +18,7 @@ import { Button } from '@/components/ui/button'
 import { ChapterLink } from '@/components/chapter-link'
 import { WorldBackdrop } from '@/components/world/world-backdrop'
 import { ScrollCable } from '@/components/scroll-cable'
+import { RiverLauncher } from '@/components/river/river-launcher'
 import { OsWindow } from '@/components/os-window'
 import { LineWindow } from '@/components/line-window'
 import { DialToneToggle } from '@/components/dial-tone-toggle'
@@ -107,8 +109,11 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
     case 'river':
       return (
         <section className="mt-4">
-          <h1 className="font-display text-h2">{chapter.title}</h1>
-          <p className="mt-4 label text-muted-dark">USERS · ··· · ··· · BUSINESS</p>
+          <h1 className="font-display text-h2">{river.heading}</h1>
+          <p className="mt-3 max-w-2xl text-muted-dark">{river.intro}</p>
+          <div className="mt-6">
+            <RiverLauncher />
+          </div>
         </section>
       )
     case 'field':
