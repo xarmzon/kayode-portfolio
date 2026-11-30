@@ -116,6 +116,12 @@ export const classroomSchema = z.object({
 
 export const ringSchema = z.object({
   heading: z.string(),
+  dial: z.object({
+    hold: z.string(),
+    release: z.string(),
+    ringing: z.string(),
+    hint: z.string(),
+  }),
   actions: z.object({
     ring: z.string(),
     cv: z.string(),

@@ -263,6 +263,12 @@ export const classroom: Classroom = {
 /** Chapter 10. */
 export const ring: Ring = {
   heading: 'Got a product that needs a live line?',
+  dial: {
+    hold: 'Hold to ring the line',
+    release: 'Release to ring',
+    ringing: 'Ringing…',
+    hint: 'Press and hold until the dial is full',
+  },
   actions: { ring: 'Ring the line', cv: 'Download CV', replay: 'Replay' },
 }
 

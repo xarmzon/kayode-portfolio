@@ -30,6 +30,9 @@ import { NowBadge } from '@/components/now-badge'
 const PatchPanel = lazy(() =>
   import('@/components/patch-panel/patch-panel').then((m) => ({ default: m.PatchPanel })),
 )
+const HoldToDial = lazy(() =>
+  import('@/components/hold-to-dial').then((m) => ({ default: m.HoldToDial })),
+)
 const RiverLauncher = lazy(() =>
   import('@/components/river/river-launcher').then((m) => ({ default: m.RiverLauncher })),
 )
@@ -230,14 +233,12 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
               {site.email}
             </a>
           </p>
+          <div className="mt-8">
+            <Suspense fallback={null}>
+              <HoldToDial />
+            </Suspense>
+          </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button
-              size="lg"
-              className="min-h-11 rounded-pill px-6"
-              render={<a href={`mailto:${site.email}`} />}
-            >
-              {ring.actions.ring}
-            </Button>
             <Button
               size="lg"
               variant="secondary"

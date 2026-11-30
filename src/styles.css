@@ -465,3 +465,52 @@ html.motion [data-dial='pending'] .dial-dot,
 .river-bank-lit {
   filter: drop-shadow(0 0 10px var(--signal));
 }
+
+/* Text shown only when motion is allowed (see MOTION_SCRIPT), or only when it isn't. */
+.motion-only {
+  display: none;
+}
+
+html.motion .motion-only {
+  display: revert;
+}
+
+html.motion .calm-only {
+  display: none;
+}
+
+/*
+ * 10 · Hold to dial. --dial-p runs 0 → 1 while held (linear, 1.2s) and
+ * springs back to 0 when let go early. The ring fills and the rotary plate
+ * turns with it.
+ */
+@property --dial-p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.hold-dial {
+  --dial-p: 0;
+  transition: --dial-p 450ms cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+
+.hold-dial[data-dial-state='holding'],
+.hold-dial[data-dial-state='full'],
+.hold-dial[data-dial-state='ringing'] {
+  --dial-p: 1;
+  transition: --dial-p 1200ms linear;
+}
+
+.hold-dial-ring {
+  background: conic-gradient(var(--signal) calc(var(--dial-p) * 360deg), var(--rule) 0);
+}
+
+.hold-dial[data-dial-state='full'] .hold-dial-ring,
+.hold-dial[data-dial-state='ringing'] .hold-dial-ring {
+  box-shadow: 0 0 24px var(--signal);
+}
+
+.hold-dial-plate {
+  transform: rotate(calc(var(--dial-p) * 280deg));
+}
