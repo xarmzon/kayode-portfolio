@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { callLog, languages, phone, site, type ChapterSlug } from '@/content'
 import { ChapterLink } from '@/components/chapter-link'
 import { useToday } from '@/components/calendar/use-today'
-import { calendarColor } from '@/components/calendar/event-popover'
+import { calendarColor } from '@/components/calendar/colors'
 import { searchWork, type SearchResult } from '@/lib/search'
 import { useVisited } from '@/lib/visited'
 import {

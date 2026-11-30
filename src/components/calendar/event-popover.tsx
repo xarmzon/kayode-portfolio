@@ -1,11 +1,10 @@
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import { careerCalendar, type CallLogEntry } from '@/content'
 import { cn } from '@/lib/utils'
-import { calendarRows, promotionLabel, yearsLabel } from './timeline'
+import { promotionLabel, yearsLabel } from './timeline'
+import { calendarColor } from './colors'
 
-export function calendarColor(entry: CallLogEntry) {
-  return calendarRows.find((r) => r.id === entry.calendar)?.color ?? 'var(--paper)'
-}
+export { calendarColor }
 
 /**
  * A role on the calendar. Clicking it opens a popover with the role, the

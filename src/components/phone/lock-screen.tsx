@@ -8,22 +8,13 @@ import {
   type RefObject,
 } from 'react'
 import { callLog, chapters, phone, site } from '@/content'
-import { calendarColor } from '@/components/calendar/event-popover'
-import { WorldScene } from '@/components/world/world-backdrop'
+import { calendarColor } from '@/components/calendar/colors'
+import { StartScene } from '@/components/world/scenes-a'
+import { UNLOCKED_KEY } from '@/lib/lock'
 import { formatDuration, useCallSeconds } from '@/lib/call-timer'
 import { useVisited } from '@/lib/visited'
 import { cn } from '@/lib/utils'
 import { CvIcon, RingIcon } from './app-icons'
-
-/** sessionStorage key set once the visitor has unlocked. */
-export const UNLOCKED_KEY = 'kayode:unlocked'
-
-/**
- * Runs in <head> before the first paint: shows the lock screen on phones on
- * the first visit to / in a session. Without JavaScript it never runs, so
- * the page is simply readable.
- */
-export const LOCK_SCREEN_SCRIPT = `(function(){try{if(location.pathname==='/'&&matchMedia('(max-width: 47.99rem)').matches&&!sessionStorage.getItem('${UNLOCKED_KEY}'))document.documentElement.classList.add('show-lock')}catch(e){}})()`
 
 const SWIPE_TO_UNLOCK = 80
 const noSubscribe = () => () => {}
@@ -122,7 +113,9 @@ export function LockScreen() {
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
     >
-      <WorldScene slug="start" className="absolute inset-0" />
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+        <StartScene />
+      </div>
       <LockContent unlockButton={unlockButton} onUnlock={unlock} />
     </div>
   )

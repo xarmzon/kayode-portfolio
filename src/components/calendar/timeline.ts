@@ -1,16 +1,6 @@
 import { careerCalendar, type CallLogEntry } from '@/content'
 
-export type CalendarId = CallLogEntry['calendar']
-
-/** Calendar rows, top to bottom, with their colours from the design canvas. */
-export const calendarRows: { id: CalendarId; color: string }[] = [
-  { id: 'yalo', color: 'var(--signal)' },
-  { id: 'penaid', color: 'var(--lime)' },
-  { id: 'cousant', color: '#FFFFFF' },
-  { id: 'mayovest', color: '#9FD8B6' },
-  { id: 'teaching', color: '#B9D7A0' },
-  { id: 'builds', color: '#E4EAD8' },
-]
+export { calendarRows, calendarColor, type CalendarId } from './colors'
 
 /** Today as a fractional year, e.g. 2026.91 for late November 2026. */
 export function fractionalYear(date: Date) {
