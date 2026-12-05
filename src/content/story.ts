@@ -433,7 +433,7 @@ export const switchRoom: SwitchRoomCopy = {
  * Tools left out show no cables.
  */
 export const toolJobs: ToolJobs = {
-  React: ['Penaid', 'Cousant'],
+  React: ['Penaid', 'Cousant', 'Naurix'],
   'Next.js': ['Cousant', 'Naurix'],
   'TanStack Router': ['Cousant'],
   Angular: ['YALO', 'Penaid'],
