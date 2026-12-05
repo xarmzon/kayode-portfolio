@@ -453,6 +453,7 @@ export const toolJobs: ToolJobs = {
   'TanStack Table': ['Cousant'],
   'TanStack Form': ['Cousant'],
   Zod: ['Cousant'],
+  Vite: ['Penaid', 'YALO', 'Cousant'],
   'Tailwind CSS': ['Penaid', 'YALO', 'Cousant'],
   'shadcn/ui': ['Cousant'],
   WorkDrive: ['YALO'],
