@@ -290,9 +290,15 @@ export type RiverCopy = z.infer<typeof riverSchema>
 
 export const switchRoomSchema = z.object({
   heading: z.string(),
+  jobsHeading: z.string(),
+  toolHint: z.string(),
   pluggedIn: z.string(),
   previous: z.string(),
   next: z.string(),
   toolkitHeading: z.string(),
 })
 export type SwitchRoomCopy = z.infer<typeof switchRoomSchema>
+
+/** Which jobs each tool or chip (chapter 07) was used at, by its exact name. */
+export const toolJobsSchema = z.record(z.string(), z.array(z.string()).min(1))
+export type ToolJobs = z.infer<typeof toolJobsSchema>
