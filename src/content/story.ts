@@ -451,6 +451,7 @@ export const toolJobs: ToolJobs = {
   'WordPress · PHP': ['Mayovest'],
   'TanStack Query': ['Penaid', 'YALO', 'Cousant'],
   'TanStack Table': ['Cousant'],
+  'TanStack Form': ['Cousant'],
   'shadcn/ui': ['Cousant'],
   WorkDrive: ['YALO'],
   Books: ['YALO'],
