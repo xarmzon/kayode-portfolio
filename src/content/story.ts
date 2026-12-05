@@ -437,7 +437,8 @@ export const toolJobs: ToolJobs = {
   'Next.js': ['Cousant', 'Naurix'],
   'TanStack Router': ['Cousant'],
   Angular: ['YALO', 'Penaid'],
-  'Node.js': ['Cousant'],
+  // Node also runs the JavaScript tooling (Vite, the Angular CLI) wherever it is used.
+  'Node.js': ['Penaid', 'YALO', 'Cousant'],
   Express: ['Cousant'],
   'ASP.NET Core': ['YALO'],
   'EF Core': ['YALO'],
