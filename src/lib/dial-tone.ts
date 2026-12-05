@@ -47,3 +47,29 @@ export function playDialTone(seconds = 0.45) {
     // No Web Audio: stay silent.
   }
 }
+
+/**
+ * A soft split-flap clack: a very short, quiet click. Only when the visitor
+ * has turned the dial tone on, and only once the browser allows sound.
+ */
+export function playClack() {
+  if (!dialToneEnabled()) return
+  try {
+    context ??= new AudioContext()
+    const ctx = context
+    if (ctx.state !== 'running') return
+    const now = ctx.currentTime
+    const gain = ctx.createGain()
+    gain.gain.setValueAtTime(0.04, now)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03)
+    gain.connect(ctx.destination)
+    const click = ctx.createOscillator()
+    click.type = 'square'
+    click.frequency.value = 1400
+    click.connect(gain)
+    click.start(now)
+    click.stop(now + 0.03)
+  } catch {
+    // No Web Audio: stay silent.
+  }
+}
