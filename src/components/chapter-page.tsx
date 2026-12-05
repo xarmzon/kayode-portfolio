@@ -1,7 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Link } from '@tanstack/react-router'
 import {
-  callLog,
   chapterPath,
   getNeighbours,
   classroom,
@@ -20,8 +19,6 @@ import { ScrollCable } from '@/components/scroll-cable'
 import { OsWindow } from '@/components/os-window'
 import { LineWindow } from '@/components/line-window'
 import { DialToneToggle } from '@/components/dial-tone-toggle'
-import { promotionLabel } from '@/components/calendar/timeline'
-import { NowBadge } from '@/components/now-badge'
 
 // Widgets that live on one chapter each load on their own. Their HTML is
 // prerendered, so they show at first paint; other chapters skip their code.
@@ -36,6 +33,9 @@ const LanguageSlider = lazy(() =>
 )
 const ToolkitCables = lazy(() =>
   import('@/components/toolkit-cables').then((m) => ({ default: m.ToolkitCables })),
+)
+const CallLogBoard = lazy(() =>
+  import('@/components/call-log-board').then((m) => ({ default: m.CallLogBoard })),
 )
 const RiverLauncher = lazy(() =>
   import('@/components/river/river-launcher').then((m) => ({ default: m.RiverLauncher })),
@@ -159,28 +159,9 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
       return (
         <section className="mt-4">
           <h1 className="font-display text-h2">{chapter.title}</h1>
-          <ol className="mt-8 space-y-5">
-            {callLog.map((entry) => (
-              <li
-                key={`${entry.year}-${entry.where}-${entry.role}`}
-                className="grid gap-1 sm:grid-cols-[5rem_1fr]"
-              >
-                <span className="font-mono text-lime">{entry.year}</span>
-                <span>
-                  <strong>{entry.where}</strong> · {entry.role}
-                  {entry.promotedFrom && (
-                    <span className="ml-2 label text-lime">{promotionLabel(entry)}</span>
-                  )}
-                  {entry.current && <NowBadge />}
-                  <br />
-                  <span className="text-muted-dark">{entry.line}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-          <Link to="/calendar" className="mt-8 inline-block py-3 underline">
-            Open the Career Calendar
-          </Link>
+          <Suspense fallback={null}>
+            <CallLogBoard />
+          </Suspense>
         </section>
       )
     case 'campfire':

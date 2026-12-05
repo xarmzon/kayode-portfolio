@@ -1,5 +1,6 @@
 import type {
   BootCopy,
+  CallLogCopy,
   CallLogEntry,
   CareerCalendarCopy,
   ChipRow,
@@ -464,3 +465,6 @@ export const toolJobs: ToolJobs = {
   AWS: ['YALO', 'Penaid'],
   'TanStack Start': ['This portfolio'],
 }
+
+/** Chapter 08's call log. */
+export const callLogCopy: CallLogCopy = { openCalendar: 'Open the Career Calendar' }

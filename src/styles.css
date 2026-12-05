@@ -574,3 +574,38 @@ html.motion .tool-button .tool-jobs {
     stroke-dashoffset: 0;
   }
 }
+
+/*
+ * 08 · Split-flap call log. With motion allowed, the real year turns
+ * transparent (still selectable) and flap tiles show on top, each digit
+ * folding down as it changes. Otherwise only the real year shows.
+ */
+.split-flap {
+  display: none;
+}
+
+html.motion .split-flap {
+  display: flex;
+}
+
+html.motion .split-flap-text {
+  color: transparent;
+}
+
+.split-flap-digit {
+  display: inline-block;
+  min-width: 1.15ch;
+  border-radius: 3px;
+  background: var(--panel);
+  box-shadow: inset 0 -1px 0 var(--rule);
+  text-align: center;
+  transform-origin: 50% 0;
+  animation: split-flap 70ms ease-out;
+}
+
+@keyframes split-flap {
+  from {
+    transform: rotateX(-80deg);
+    opacity: 0.4;
+  }
+}

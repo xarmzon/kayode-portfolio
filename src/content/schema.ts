@@ -302,3 +302,6 @@ export type SwitchRoomCopy = z.infer<typeof switchRoomSchema>
 /** Which jobs each tool or chip (chapter 07) was used at, by its exact name. */
 export const toolJobsSchema = z.record(z.string(), z.array(z.string()).min(1))
 export type ToolJobs = z.infer<typeof toolJobsSchema>
+
+export const callLogCopySchema = z.object({ openCalendar: z.string() })
+export type CallLogCopy = z.infer<typeof callLogCopySchema>
