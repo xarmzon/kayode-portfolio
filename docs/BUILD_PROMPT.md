@@ -137,7 +137,7 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 - Kicker: "Connecting YALO → renters and their employers."
 - Heading: "Keeping YALO on a live line with every renter it houses."
 - Body: "As lead developer, I own YALO's backend and frontend end to end — the services and APIs, the customer dashboards, the admin portals and the employee marketplace — plus the team's Zoho CRM widget platform."
-- Tags: Angular, React 19, C# · ASP.NET Core, TypeScript, Zoho CRM + Deluge, AWS.
+- Tags: Angular, C# · ASP.NET Core, TypeScript, Zoho CRM + Deluge, AWS. (No React at YALO.)
 
 **03 · Penaid** (Line 02, since 2023, Senior Developer, links to penaid.co)
 
@@ -161,7 +161,7 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 **07 · Patch cables: the toolkit, each with its use**
 
 - React (component UIs), TanStack Start (SSR apps), Next.js (fast company sites and portals), Vite (instant dev, lean builds), TanStack Router (type-safe routes, the backbone of the Fundron admin), TanStack Query (server state), TanStack Form (type-safe forms), TanStack Table (headless data grids), Zod (one schema for forms and API parsing), shadcn/ui (accessible components owned in the codebase), Tailwind CSS, Angular (signals-based dashboards), **PrimeNG as its own item, not merged with Angular**.
-- Chip rows: Backend (Node.js, Express, ASP.NET Core, EF Core, Go, WordPress · PHP); Cloud (AWS Lambda, SQS · SNS, API Gateway, S3, Serverless, Docker · Nginx); Data (MongoDB, PostgreSQL, SQL Server, Redis); Zoho (CRM, Sigma · ZET, CRM Widgets, WorkDrive, Books, Desk as separate chips).
+- Chip rows: Backend (Node.js, Express, ASP.NET Core, EF Core, Go, WordPress · PHP); Cloud (AWS, AWS Lambda, SQS · SNS, API Gateway, S3, Serverless, Docker · Nginx); Data (MongoDB, PostgreSQL, SQL Server, Redis); Zoho (CRM, Sigma · ZET, CRM Widgets, WorkDrive, Books, Desk as separate chips).
 
 **08 · The call log** (newest first; years only)
 

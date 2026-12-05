@@ -18,6 +18,7 @@ import type {
   StatusBar,
   SwitchRoomCopy,
   Tool,
+  ToolJobs,
   TrailMap,
 } from './schema'
 
@@ -43,7 +44,7 @@ export const lines: Line[] = [
     kicker: 'Connecting YALO → renters and their employers.',
     heading: 'Keeping YALO on a live line with every renter it houses.',
     body: "As lead developer, I own YALO's backend and frontend end to end — the services and APIs, the customer dashboards, the admin portals and the employee marketplace — plus the team's Zoho CRM widget platform.",
-    tags: ['Angular', 'React 19', 'C# · ASP.NET Core', 'TypeScript', 'Zoho CRM + Deluge', 'AWS'],
+    tags: ['Angular', 'C# · ASP.NET Core', 'TypeScript', 'Zoho CRM + Deluge', 'AWS'],
   },
   {
     id: 'penaid',
@@ -142,7 +143,7 @@ export const chipRows: ChipRow[] = [
   },
   {
     label: 'Cloud',
-    chips: ['AWS Lambda', 'SQS · SNS', 'API Gateway', 'S3', 'Serverless', 'Docker · Nginx'],
+    chips: ['AWS', 'AWS Lambda', 'SQS · SNS', 'API Gateway', 'S3', 'Serverless', 'Docker · Nginx'],
   },
   { label: 'Data', chips: ['MongoDB', 'PostgreSQL', 'SQL Server', 'Redis'] },
   { label: 'Zoho', chips: ['CRM', 'Sigma · ZET', 'CRM Widgets', 'WorkDrive', 'Books', 'Desk'] },
@@ -418,8 +419,48 @@ export const river: RiverCopy = {
 /** Chapters 06 (languages) and 07 (toolkit). */
 export const switchRoom: SwitchRoomCopy = {
   heading: 'Four languages, and what each was used for.',
+  jobsHeading: 'Where I used it',
+  toolHint: 'Hover or tap a tool to see where it was used',
   pluggedIn: 'Plugged in',
   previous: 'Previous language',
   next: 'Next language',
   toolkitHeading: 'The toolkit, each with its use.',
+}
+
+/**
+ * Chapter 07: where each tool or chip was used, by its exact name in `tools`
+ * or `chipRows`, as Kayode confirmed. "This portfolio" is this site itself.
+ * Tools left out show no cables.
+ */
+export const toolJobs: ToolJobs = {
+  React: ['Penaid', 'Cousant', 'Naurix'],
+  'Next.js': ['Cousant', 'Naurix'],
+  'TanStack Router': ['Cousant'],
+  Angular: ['YALO', 'Penaid'],
+  // Node also runs the JavaScript tooling (Vite, the Angular CLI) wherever it is used.
+  'Node.js': ['Penaid', 'YALO', 'Cousant'],
+  Express: ['Cousant'],
+  'ASP.NET Core': ['YALO'],
+  'EF Core': ['YALO'],
+  Go: ['Penaid'],
+  'Docker · Nginx': ['Cousant'],
+  MongoDB: ['Cousant'],
+  CRM: ['YALO'],
+  'CRM Widgets': ['YALO'],
+  'Sigma · ZET': ['Cousant'],
+  Desk: ['Penaid'],
+  'WordPress · PHP': ['Mayovest'],
+  'TanStack Query': ['Penaid', 'YALO', 'Cousant'],
+  'TanStack Table': ['Cousant'],
+  'TanStack Form': ['Cousant'],
+  Zod: ['Cousant'],
+  Vite: ['Penaid', 'YALO', 'Cousant'],
+  'Tailwind CSS': ['Penaid', 'YALO', 'Cousant'],
+  'shadcn/ui': ['Cousant'],
+  WorkDrive: ['YALO'],
+  Books: ['YALO'],
+  PrimeNG: ['Penaid', 'YALO'],
+  // AWS as a whole; the exact services are deliberately not mapped to a job.
+  AWS: ['YALO', 'Penaid'],
+  'TanStack Start': ['This portfolio'],
 }

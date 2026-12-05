@@ -4,7 +4,6 @@ import {
   callLog,
   chapterPath,
   getNeighbours,
-  chipRows,
   classroom,
   hero,
   lines,
@@ -12,7 +11,6 @@ import {
   switchRoom,
   river,
   site,
-  tools,
   type Chapter,
 } from '@/content'
 import { Button } from '@/components/ui/button'
@@ -35,6 +33,9 @@ const HoldToDial = lazy(() =>
 )
 const LanguageSlider = lazy(() =>
   import('@/components/language-slider').then((m) => ({ default: m.LanguageSlider })),
+)
+const ToolkitCables = lazy(() =>
+  import('@/components/toolkit-cables').then((m) => ({ default: m.ToolkitCables })),
 )
 const RiverLauncher = lazy(() =>
   import('@/components/river/river-launcher').then((m) => ({ default: m.RiverLauncher })),
@@ -149,26 +150,9 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
       return (
         <section className="mt-4">
           <h1 className="font-display text-h2">{switchRoom.toolkitHeading}</h1>
-          <dl className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-            {tools.map((tool) => (
-              <div key={tool.name}>
-                <dt className="font-semibold">{tool.name}</dt>
-                <dd className="text-muted-dark">{tool.use}</dd>
-              </div>
-            ))}
-          </dl>
-          {chipRows.map((row) => (
-            <div key={row.label} className="mt-6">
-              <h2 className="label text-lime">{row.label}</h2>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {row.chips.map((chip) => (
-                  <li key={chip} className="rounded-pill border px-3 py-1 text-sm">
-                    {chip}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <Suspense fallback={null}>
+            <ToolkitCables />
+          </Suspense>
         </section>
       )
     case 'rings':

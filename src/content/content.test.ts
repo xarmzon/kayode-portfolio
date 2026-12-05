@@ -29,6 +29,7 @@ describe('content schema', () => {
     ['scrollCable', schema.scrollCableSchema, story.scrollCable],
     ['river', schema.riverSchema, story.river],
     ['switchRoom', schema.switchRoomSchema, story.switchRoom],
+    ['toolJobs', schema.toolJobsSchema, story.toolJobs],
   ] as const)('%s is valid', (_name, s, data) => {
     expect(() => s.parse(data)).not.toThrow()
   })
@@ -88,5 +89,22 @@ describe('content rules', () => {
       'Mayovest 2022–2026',
       'University of Ilorin 2017–2021',
     ])
+  })
+
+  it('maps only real tools to real jobs on the toolkit', () => {
+    const names = new Set([
+      ...story.tools.map((t) => t.name),
+      ...story.chipRows.flatMap((r) => r.chips),
+    ])
+    const jobs = new Set([...callLog.map((e) => e.where.replace(' Limited', '')), 'This portfolio'])
+    for (const [tool, where] of Object.entries(story.toolJobs)) {
+      expect(names, tool).toContain(tool)
+      for (const job of where) expect(jobs, `${tool} → ${job}`).toContain(job)
+    }
+  })
+
+  it('never puts React at YALO', () => {
+    expect(story.toolJobs.React).not.toContain('YALO')
+    expect(lines.find((l) => l.id === 'yalo')?.tags.join(' ')).not.toMatch(/react/i)
   })
 })
