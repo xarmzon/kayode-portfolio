@@ -96,10 +96,15 @@ describe('content rules', () => {
       ...story.tools.map((t) => t.name),
       ...story.chipRows.flatMap((r) => r.chips),
     ])
-    const jobs = new Set(callLog.map((e) => e.where.replace(' Limited', '')))
+    const jobs = new Set([...callLog.map((e) => e.where.replace(' Limited', '')), 'This portfolio'])
     for (const [tool, where] of Object.entries(story.toolJobs)) {
       expect(names, tool).toContain(tool)
       for (const job of where) expect(jobs, `${tool} → ${job}`).toContain(job)
     }
+  })
+
+  it('never puts React at YALO', () => {
+    expect(story.toolJobs.React).not.toContain('YALO')
+    expect(lines.find((l) => l.id === 'yalo')?.tags.join(' ')).not.toMatch(/react/i)
   })
 })

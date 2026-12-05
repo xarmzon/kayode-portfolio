@@ -44,7 +44,7 @@ export const lines: Line[] = [
     kicker: 'Connecting YALO → renters and their employers.',
     heading: 'Keeping YALO on a live line with every renter it houses.',
     body: "As lead developer, I own YALO's backend and frontend end to end — the services and APIs, the customer dashboards, the admin portals and the employee marketplace — plus the team's Zoho CRM widget platform.",
-    tags: ['Angular', 'React 19', 'C# · ASP.NET Core', 'TypeScript', 'Zoho CRM + Deluge', 'AWS'],
+    tags: ['Angular', 'C# · ASP.NET Core', 'TypeScript', 'Zoho CRM + Deluge', 'AWS'],
   },
   {
     id: 'penaid',
@@ -143,7 +143,7 @@ export const chipRows: ChipRow[] = [
   },
   {
     label: 'Cloud',
-    chips: ['AWS Lambda', 'SQS · SNS', 'API Gateway', 'S3', 'Serverless', 'Docker · Nginx'],
+    chips: ['AWS', 'AWS Lambda', 'SQS · SNS', 'API Gateway', 'S3', 'Serverless', 'Docker · Nginx'],
   },
   { label: 'Data', chips: ['MongoDB', 'PostgreSQL', 'SQL Server', 'Redis'] },
   { label: 'Zoho', chips: ['CRM', 'Sigma · ZET', 'CRM Widgets', 'WorkDrive', 'Books', 'Desk'] },
@@ -429,10 +429,11 @@ export const switchRoom: SwitchRoomCopy = {
 
 /**
  * Chapter 07: where each tool or chip was used, by its exact name in `tools`
- * or `chipRows`. Only what Kayode's copy states; tools left out show no cables.
+ * or `chipRows`, as Kayode confirmed. "This portfolio" is this site itself.
+ * Tools left out show no cables.
  */
 export const toolJobs: ToolJobs = {
-  React: ['YALO', 'Penaid', 'Cousant'],
+  React: ['Penaid', 'Cousant'],
   'Next.js': ['Cousant', 'Naurix'],
   'TanStack Router': ['Cousant'],
   Angular: ['YALO', 'Penaid'],
@@ -448,4 +449,13 @@ export const toolJobs: ToolJobs = {
   'Sigma · ZET': ['Cousant'],
   Desk: ['Penaid'],
   'WordPress · PHP': ['Mayovest'],
+  'TanStack Query': ['Penaid', 'YALO', 'Cousant'],
+  'TanStack Table': ['Cousant'],
+  'shadcn/ui': ['Cousant'],
+  WorkDrive: ['YALO'],
+  Books: ['YALO'],
+  PrimeNG: ['Penaid', 'YALO'],
+  // AWS as a whole; the exact services are deliberately not mapped to a job.
+  AWS: ['YALO', 'Penaid'],
+  'TanStack Start': ['This portfolio'],
 }
