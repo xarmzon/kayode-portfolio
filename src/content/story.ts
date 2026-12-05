@@ -18,6 +18,7 @@ import type {
   StatusBar,
   SwitchRoomCopy,
   Tool,
+  ToolJobs,
   TrailMap,
 } from './schema'
 
@@ -418,8 +419,33 @@ export const river: RiverCopy = {
 /** Chapters 06 (languages) and 07 (toolkit). */
 export const switchRoom: SwitchRoomCopy = {
   heading: 'Four languages, and what each was used for.',
+  jobsHeading: 'Where I used it',
+  toolHint: 'Hover or tap a tool to see where it was used',
   pluggedIn: 'Plugged in',
   previous: 'Previous language',
   next: 'Next language',
   toolkitHeading: 'The toolkit, each with its use.',
+}
+
+/**
+ * Chapter 07: where each tool or chip was used, by its exact name in `tools`
+ * or `chipRows`. Only what Kayode's copy states; tools left out show no cables.
+ */
+export const toolJobs: ToolJobs = {
+  React: ['YALO', 'Penaid', 'Cousant'],
+  'Next.js': ['Cousant', 'Naurix'],
+  'TanStack Router': ['Cousant'],
+  Angular: ['YALO', 'Penaid'],
+  'Node.js': ['Cousant'],
+  Express: ['Cousant'],
+  'ASP.NET Core': ['YALO'],
+  'EF Core': ['YALO'],
+  Go: ['Penaid'],
+  'Docker · Nginx': ['Cousant'],
+  MongoDB: ['Cousant'],
+  CRM: ['YALO'],
+  'CRM Widgets': ['YALO'],
+  'Sigma · ZET': ['Cousant'],
+  Desk: ['Penaid'],
+  'WordPress · PHP': ['Mayovest'],
 }

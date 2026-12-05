@@ -547,3 +547,30 @@ html.motion .type-snippet.is-typing {
     border-color: transparent;
   }
 }
+
+/*
+ * 07 · Where I used it. Each tool lists its jobs; with motion allowed the
+ * list hides and cables snap out on desktop, or the list opens on tap on
+ * phones (aria-expanded).
+ */
+html.motion .tool-button .tool-jobs {
+  display: none;
+}
+
+@media (width < 48rem) {
+  html.motion .tool-button[aria-expanded='true'] .tool-jobs {
+    display: block;
+  }
+}
+
+.tool-cable {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: tool-cable 280ms ease-out forwards;
+}
+
+@keyframes tool-cable {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
