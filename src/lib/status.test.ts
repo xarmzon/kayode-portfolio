@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
-import { formatDuration } from './call-timer'
+import { formatDuration, MAX_CALL_MS, NEW_CALL_AFTER_MS, resolveStart } from './call-timer'
 
 describe('formatDuration', () => {
   it.each([
@@ -54,5 +54,30 @@ describe('visited chapters', () => {
     const { result } = renderHook(() => useVisited())
     act(() => markVisited('river'))
     expect(result.current).toEqual(['river'])
+  })
+})
+
+describe('call timer', () => {
+  const now = 1_000_000_000_000
+
+  it('continues a call the visitor is still on', () => {
+    expect(resolveStart(now - 120_000, now - 5_000, now)).toBe(now - 120_000)
+  })
+
+  it('starts a new call after a long time away', () => {
+    expect(resolveStart(now - 9 * 86_400_000, now - NEW_CALL_AFTER_MS - 1, now)).toBe(now)
+  })
+
+  it('starts a new call once a call has run its longest, even if the tab stayed active', () => {
+    expect(resolveStart(now - 9 * 86_400_000, now - 5_000, now)).toBe(now)
+    expect(resolveStart(now - MAX_CALL_MS - 1, now - 5_000, now)).toBe(now)
+    expect(resolveStart(now - MAX_CALL_MS + 60_000, now - 5_000, now)).toBe(
+      now - MAX_CALL_MS + 60_000,
+    )
+  })
+
+  it('starts a new call when nothing usable is stored', () => {
+    expect(resolveStart(0, 0, now)).toBe(now)
+    expect(resolveStart(now + 60_000, now, now)).toBe(now)
   })
 })
