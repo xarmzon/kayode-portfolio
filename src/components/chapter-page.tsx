@@ -37,6 +37,9 @@ const ToolkitCables = lazy(() =>
 const CallLogBoard = lazy(() =>
   import('@/components/call-log-board').then((m) => ({ default: m.CallLogBoard })),
 )
+const ClassroomBoard = lazy(() =>
+  import('@/components/classroom-board').then((m) => ({ default: m.ClassroomBoard })),
+)
 const RiverLauncher = lazy(() =>
   import('@/components/river/river-launcher').then((m) => ({ default: m.RiverLauncher })),
 )
@@ -176,7 +179,12 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
               </li>
             ))}
           </ul>
-          <p className="mt-6">Foundation: {classroom.foundation}</p>
+          <p className="mt-6">
+            {classroom.foundationLabel}: {classroom.foundation}
+          </p>
+          <Suspense fallback={null}>
+            <ClassroomBoard />
+          </Suspense>
         </section>
       )
     case 'mountain':

@@ -260,7 +260,18 @@ export const classroom: Classroom = {
       body: 'Self-contained, single-file HTML developer books.',
     },
   ],
+  foundationLabel: 'Foundation',
   foundation: 'B.Sc. Mathematics, University of Ilorin, 2021.',
+  board: {
+    title: 'Today’s lesson: Hello, line',
+    replay: 'Replay the lesson',
+    lines: [
+      { language: 'C', where: 'University of Ilorin', code: 'printf("Hello, line\\n");' },
+      { language: 'Fortran', where: 'University of Ilorin', code: "print *, 'Hello, line'" },
+      { language: 'LaTeX', where: 'University of Ilorin', code: '\\texttt{Hello, line}' },
+      { language: 'HTML', where: 'Mayovest', code: '<p>Hello, line</p>' },
+    ],
+  },
 }
 
 /** Chapter 10. */

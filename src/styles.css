@@ -609,3 +609,24 @@ html.motion .split-flap-text {
     opacity: 0.4;
   }
 }
+
+/*
+ * 09 · The classroom board types "Hello, line" one language after another.
+ * With motion allowed, lines wait unseen until the board plays (data-take
+ * above 0), then type in turn. Otherwise every line shows.
+ */
+.board-line {
+  display: inline-block;
+  white-space: pre;
+  vertical-align: bottom;
+}
+
+html.motion .classroom-board[data-take='0'] .board-line {
+  max-width: 0;
+  overflow: hidden;
+}
+
+html.motion .classroom-board:not([data-take='0']) .board-line {
+  overflow: hidden;
+  animation: type-snippet var(--dur) steps(var(--n)) var(--delay) both;
+}
