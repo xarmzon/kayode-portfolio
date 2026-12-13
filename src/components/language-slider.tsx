@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { languages, switchRoom } from '@/content'
 import { cn } from '@/lib/utils'
+import { logLanguage } from '@/lib/call-log'
 
 /**
  * Chapter 06: the four languages as a slider. Swipe on phones (scroll-snap),
@@ -11,6 +12,12 @@ import { cn } from '@/lib/utils'
 export function LanguageSlider() {
   const track = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
+
+  // Each language that plugs in counts towards the finale's call log.
+  useEffect(() => {
+    const lang = languages[active]
+    if (lang) logLanguage(lang.name)
+  }, [active])
   const drag = useRef<{ x: number; left: number } | null>(null)
 
   // The card that is most in view is the active one.

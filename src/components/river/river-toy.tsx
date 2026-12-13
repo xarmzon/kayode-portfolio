@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { river as riverCopy } from '@/content'
 import { ChapterLink } from '@/components/chapter-link'
 import { motionAllowed } from '@/lib/motion-flag'
+import { logPackets } from '@/lib/call-log'
 import { river, rideProgress, type Orientation } from './geometry'
 import { RiverScene } from './river-scene'
 
@@ -82,6 +83,7 @@ export default function RiverToy({
       if (landed.length) {
         setPackets((ps) => ps.filter((p) => !landed.includes(p.id)))
         setDelivered((n) => n + landed.length)
+        logPackets(landed.length)
       } else frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
@@ -96,6 +98,7 @@ export default function RiverToy({
       setStep(null)
       setStepPoint(null)
       setDelivered((n) => n + 1)
+      logPackets(1)
     } else {
       setStep(step + 1)
       setStepPoint(pointAt(stops[step + 1] ?? 0))

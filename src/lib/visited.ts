@@ -52,3 +52,14 @@ export function markVisited(slug: ChapterSlug) {
 export function useVisited() {
   return useSyncExternalStore(subscribe, getSnapshot, () => EMPTY)
 }
+
+/** Forgets every visited chapter, for Replay. */
+export function clearVisited() {
+  cache = EMPTY
+  try {
+    window.localStorage.removeItem(KEY)
+  } catch {
+    // Storage unavailable: the in-memory copy is cleared anyway.
+  }
+  listeners.forEach((l) => l())
+}

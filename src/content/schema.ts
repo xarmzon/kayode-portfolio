@@ -312,3 +312,17 @@ export type ToolJobs = z.infer<typeof toolJobsSchema>
 
 export const callLogCopySchema = z.object({ openCalendar: z.string() })
 export type CallLogCopy = z.infer<typeof callLogCopySchema>
+
+export const finaleSchema = z.object({
+  title: z.string(),
+  intro: z.string(),
+  lines: z.string(),
+  packets: z.string(),
+  languages: z.string(),
+  chapters: z.string(),
+  time: z.string(),
+  ring: z.string(),
+  cv: z.string(),
+  replay: z.string(),
+})
+export type FinaleCopy = z.infer<typeof finaleSchema>
