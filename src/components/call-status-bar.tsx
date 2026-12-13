@@ -51,7 +51,7 @@ export function CallStatusBar() {
 
       <ProgressCable current={current} visited={visited} />
 
-      <p className="min-w-0 flex-1 truncate label text-lime md:flex-none">
+      <p className="min-w-0 flex-1 truncate label text-lime md:flex-initial">
         {chapter ? (
           <>
             {statusBar.chapterLabel} {chapter.number}
@@ -111,7 +111,7 @@ function ProgressCable({
   return (
     <ol
       aria-label={`${reached.size} of ${chapters.length} chapters visited`}
-      className="hidden flex-1 items-center gap-1.5 md:flex"
+      className="hidden min-w-24 flex-1 items-center gap-1.5 md:flex"
     >
       {chapters.map((c) => {
         const state = c.slug === current ? 'current' : reached.has(c.slug) ? 'visited' : 'ahead'
