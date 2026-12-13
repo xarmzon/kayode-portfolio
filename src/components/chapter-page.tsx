@@ -40,6 +40,9 @@ const CallLogBoard = lazy(() =>
 const ClassroomBoard = lazy(() =>
   import('@/components/classroom-board').then((m) => ({ default: m.ClassroomBoard })),
 )
+const FinaleCard = lazy(() =>
+  import('@/components/finale-card').then((m) => ({ default: m.FinaleCard })),
+)
 const RiverLauncher = lazy(() =>
   import('@/components/river/river-launcher').then((m) => ({ default: m.RiverLauncher })),
 )
@@ -227,6 +230,9 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
               LinkedIn
             </Button>
           </div>
+          <Suspense fallback={null}>
+            <FinaleCard />
+          </Suspense>
         </section>
       )
   }

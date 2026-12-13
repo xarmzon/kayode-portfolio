@@ -2,6 +2,7 @@ import type {
   BootCopy,
   CallLogCopy,
   CallLogEntry,
+  FinaleCopy,
   CareerCalendarCopy,
   ChipRow,
   Classroom,
@@ -479,3 +480,17 @@ export const toolJobs: ToolJobs = {
 
 /** Chapter 08's call log. */
 export const callLogCopy: CallLogCopy = { openCalendar: 'Open the Career Calendar' }
+
+/** Chapter 10's finale: the visitor's own call log. */
+export const finale: FinaleCopy = {
+  title: 'Your call log',
+  intro: 'Here is how your call went.',
+  lines: 'Lines connected',
+  packets: 'Packets sent',
+  languages: 'Languages spoken',
+  chapters: 'Chapters visited',
+  time: 'Time on the line',
+  ring: 'Ring the line',
+  cv: 'Download CV',
+  replay: 'Replay',
+}
