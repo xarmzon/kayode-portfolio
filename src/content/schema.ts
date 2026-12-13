@@ -111,7 +111,14 @@ export const callLogEntrySchema = z.object({
 export const classroomSchema = z.object({
   heading: z.string(),
   items: z.array(z.object({ title: z.string(), body: z.string() })),
+  foundationLabel: z.string(),
   foundation: z.string(),
+  /** The board: "Hello, line" in each language taught, typed in order. */
+  board: z.object({
+    title: z.string(),
+    replay: z.string(),
+    lines: z.array(z.object({ language: z.string(), where: z.string(), code: z.string() })).min(1),
+  }),
 })
 
 export const ringSchema = z.object({
