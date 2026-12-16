@@ -3,6 +3,7 @@ import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { site } from '@/content'
 import { SiteNav } from '@/components/site-nav'
 import { CallStatusBar } from '@/components/call-status-bar'
+import { IncomingCall } from '@/components/incoming-call'
 import { LOCK_SCREEN_SCRIPT } from '@/lib/lock'
 import { BOOT_SCRIPT } from '@/lib/boot'
 import { MOTION_SCRIPT } from '@/lib/motion-flag'
@@ -54,6 +55,7 @@ function RootDocument({ children }: { children: ReactNode }) {
           <SiteNav />
           {children}
         </div>
+        <IncomingCall />
         <Scripts />
       </body>
     </html>

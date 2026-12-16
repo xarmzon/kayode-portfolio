@@ -326,3 +326,18 @@ export const finaleSchema = z.object({
   replay: z.string(),
 })
 export type FinaleCopy = z.infer<typeof finaleSchema>
+
+export const incomingCallSchema = z.object({
+  label: z.string(),
+  caller: z.string(),
+  detail: z.string(),
+  accept: z.string(),
+  decline: z.string(),
+  subject: z.string(),
+  voicemail: z.string(),
+  hello: z.string(),
+  bye: z.string(),
+  ringBack: z.string(),
+  close: z.string(),
+})
+export type IncomingCallCopy = z.infer<typeof incomingCallSchema>
