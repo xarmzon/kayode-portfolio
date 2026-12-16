@@ -3,6 +3,7 @@ import type {
   CallLogCopy,
   CallLogEntry,
   FinaleCopy,
+  IncomingCallCopy,
   CareerCalendarCopy,
   ChipRow,
   Classroom,
@@ -493,4 +494,19 @@ export const finale: FinaleCopy = {
   ring: 'Ring the line',
   cv: 'Download CV',
   replay: 'Replay',
+}
+
+/** The "Kayode is calling…" easter egg: type "ring", sit idle, or long-press the logo. */
+export const incomingCall: IncomingCallCopy = {
+  label: 'Incoming call',
+  caller: 'Kayode is calling…',
+  detail: 'Full-stack developer · Ilorin, Nigeria',
+  accept: 'Accept',
+  decline: 'Decline',
+  subject: 'Returning your call',
+  voicemail: 'No problem. I’ll leave a voicemail.',
+  hello: 'Hi, it’s Kayode.',
+  bye: 'Ring me back any time.',
+  ringBack: 'Ring back',
+  close: 'Close',
 }

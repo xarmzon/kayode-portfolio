@@ -209,7 +209,7 @@ Motion should be basic but mouthwatering: every effect acts out the story, runs 
 | Call log (08) | Split-flap years flip 2026 → 2017 | Fewer flips | Years shown at once |
 | Classroom (09) | "Hello, line" written in C, Fortran, LaTeX, then HTML | Plays in view; tap to replay | All lines at once |
 | Hold to dial (10) | Press and hold: a rotary ring fills, then email opens; release early and it spins back | Short vibration where supported; a plain email link beside it | Plain button |
-| "Kayode is calling…" | Type "ring" or idle; an incoming-call card slides in (Accept / Decline) | Shake or long-press the logo | Off |
+| "Kayode is calling…" | Type "ring" or idle (45 s, once a visit); an incoming-call card slides in. Accept opens email; Decline leaves a voicemail with Ring back | Shake (where no permission prompt is needed) or long-press the logo | Off |
 | Switchboard Rush | Optional 30-second game: patch calls to the right line; score and share card | Tap to patch; lazy-loaded | Not offered |
 | Plug cursor | Cursor becomes a plug near clickables; buttons lean in magnetically | Disabled on touch | System cursor |
 
