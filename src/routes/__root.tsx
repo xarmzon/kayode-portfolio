@@ -4,6 +4,7 @@ import { site } from '@/content'
 import { SiteNav } from '@/components/site-nav'
 import { CallStatusBar } from '@/components/call-status-bar'
 import { IncomingCall } from '@/components/incoming-call'
+import { PlugCursor } from '@/components/plug-cursor'
 import { LOCK_SCREEN_SCRIPT } from '@/lib/lock'
 import { BOOT_SCRIPT } from '@/lib/boot'
 import { MOTION_SCRIPT } from '@/lib/motion-flag'
@@ -56,6 +57,7 @@ function RootDocument({ children }: { children: ReactNode }) {
           {children}
         </div>
         <IncomingCall />
+        <PlugCursor />
         <Scripts />
       </body>
     </html>
