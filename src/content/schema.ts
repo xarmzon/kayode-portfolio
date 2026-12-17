@@ -341,3 +341,28 @@ export const incomingCallSchema = z.object({
   close: z.string(),
 })
 export type IncomingCallCopy = z.infer<typeof incomingCallSchema>
+
+export const rushSchema = z.object({
+  title: z.string(),
+  play: z.string(),
+  intro: z.string(),
+  how: z.string(),
+  start: z.string(),
+  needs: z.string(),
+  score: z.string(),
+  right: z.string(),
+  wrong: z.string(),
+  drop: z.string(),
+  timeUp: z.string(),
+  patched: z.string(),
+  dropped: z.string(),
+  bestStreak: z.string(),
+  best: z.string(),
+  newBest: z.string(),
+  share: z.string(),
+  copied: z.string(),
+  shareText: z.string(),
+  again: z.string(),
+  close: z.string(),
+})
+export type RushCopy = z.infer<typeof rushSchema>

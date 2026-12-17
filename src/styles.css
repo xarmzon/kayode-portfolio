@@ -681,3 +681,68 @@ html.motion .classroom-board:not([data-take='0']) .board-line {
     transform: rotate(14deg);
   }
 }
+
+/*
+ * Switchboard Rush. Each call slides in, its bar drains for as long as the
+ * call rings, and a line flashes lime when patched right or red when wrong.
+ * The game is only offered when motion is allowed.
+ */
+.rush-call {
+  animation: rush-call-in 180ms ease-out both;
+}
+
+@keyframes rush-call-in {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+
+.rush-drain {
+  transform-origin: left;
+  animation: rush-drain linear forwards;
+}
+
+@keyframes rush-drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.rush-result {
+  display: inline-block;
+  animation: rush-call-in 180ms ease-out both;
+}
+
+.rush-flash {
+  pointer-events: none;
+  opacity: 0;
+  animation: rush-flash 450ms ease-out;
+}
+
+.rush-flash.right {
+  background: color-mix(in oklab, var(--lime) 35%, transparent);
+}
+
+.rush-flash.wrong {
+  background: color-mix(in oklab, var(--alert) 40%, transparent);
+}
+
+@keyframes rush-flash {
+  from {
+    opacity: 1;
+  }
+}
+
+.rush-jack:has(.rush-flash.wrong) {
+  animation: rush-shake 260ms ease-in-out;
+}
+
+@keyframes rush-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}

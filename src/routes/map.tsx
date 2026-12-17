@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { trailMap } from '@/content'
 import { TrailMap } from '@/components/trail-map'
+import { RushLauncher } from '@/components/rush/rush-launcher'
 import { seo } from '@/lib/seo'
 
 export const Route = createFileRoute('/map')({
@@ -19,6 +20,7 @@ function MapPage() {
         </span>
       </h1>
       <p className="mt-4 max-w-3xl text-muted-dark">{trailMap.sub}</p>
+      <RushLauncher />
       <TrailMap />
     </main>
   )
