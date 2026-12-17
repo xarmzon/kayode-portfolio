@@ -4,6 +4,7 @@ import type {
   CallLogEntry,
   FinaleCopy,
   IncomingCallCopy,
+  RushCopy,
   CareerCalendarCopy,
   ChipRow,
   Classroom,
@@ -508,5 +509,31 @@ export const incomingCall: IncomingCallCopy = {
   hello: 'Hi, it’s Kayode.',
   bye: 'Ring me back any time.',
   ringBack: 'Ring back',
+  close: 'Close',
+}
+
+/** Switchboard Rush, the optional 30-second game on the map page. */
+export const rush: RushCopy = {
+  title: 'Switchboard Rush',
+  play: 'Play Switchboard Rush',
+  intro:
+    'A 30-second game. Calls flash in, each needing a tool. Patch each call to the job where I used that tool, before it drops.',
+  how: 'Tap a line, or press 1, 2 or 3. Patch fast and in a row for more points.',
+  start: 'Start',
+  needs: 'Needs',
+  score: 'Score',
+  right: 'Patched',
+  wrong: 'Wrong line',
+  drop: 'Dropped',
+  timeUp: 'Time’s up',
+  patched: 'Calls patched',
+  dropped: 'Calls missed',
+  bestStreak: 'Best streak',
+  best: 'Your best',
+  newBest: 'New best!',
+  share: 'Share score',
+  copied: 'Copied. Paste it anywhere.',
+  shareText: 'I patched {patched} calls on Kayode’s switchboard and scored {score}. Beat it:',
+  again: 'Play again',
   close: 'Close',
 }

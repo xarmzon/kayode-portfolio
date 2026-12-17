@@ -210,7 +210,7 @@ Motion should be basic but mouthwatering: every effect acts out the story, runs 
 | Classroom (09) | "Hello, line" written in C, Fortran, LaTeX, then HTML | Plays in view; tap to replay | All lines at once |
 | Hold to dial (10) | Press and hold: a rotary ring fills, then email opens; release early and it spins back | Short vibration where supported; a plain email link beside it | Plain button |
 | "Kayode is calling…" | Type "ring" or idle (45 s, once a visit); an incoming-call card slides in. Accept opens email; Decline leaves a voicemail with Ring back | Shake (where no permission prompt is needed) or long-press the logo | Off |
-| Switchboard Rush | Optional 30-second game: patch calls to the right line; score and share card | Tap to patch; lazy-loaded | Not offered |
+| Switchboard Rush | Optional 30-second game on the map page: each call needs a tool from the toolkit map; patch it to a job that used it (YALO, Penaid, Cousant). Streaks multiply the score; share card at the end | Tap a line (or keys 1–3); lazy-loaded | Not offered |
 | Plug cursor | Cursor becomes a plug near clickables; buttons lean in magnetically | Disabled on touch | System cursor |
 
 Animate `transform` and `opacity` only; never animate layout.
