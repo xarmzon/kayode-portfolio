@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { getChapter, hero } from '@/content'
+import { getChapter, homeSeo } from '@/content'
 import { ChapterPage } from '@/components/chapter-page'
 import { BootScreen } from '@/components/boot-screen'
 import { seo } from '@/lib/seo'
@@ -12,7 +12,7 @@ const LockScreen = lazy(() =>
 )
 
 export const Route = createFileRoute('/')({
-  head: () => seo({ title: 'Dial in', description: hero.heading, path: '/' }),
+  head: () => seo({ ...homeSeo, path: '/' }),
   component: () => (
     <>
       <Suspense fallback={null}>

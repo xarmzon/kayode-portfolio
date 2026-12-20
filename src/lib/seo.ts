@@ -4,6 +4,8 @@ type SeoInput = {
   title: string
   description?: string
   path: string
+  /** What follows the title: the short name, unless the page says otherwise. */
+  suffix?: string
 }
 
 /** Share image size, as social sites expect it. */
@@ -21,8 +23,13 @@ export function shareImagePath(path: string) {
  * Per-route title, description, canonical link and share tags for TanStack
  * Router `head()`. Social sites need full URLs, so these start with site.url.
  */
-export function seo({ title, description = site.description, path }: SeoInput) {
-  const fullTitle = `${title} · ${site.shortName}`
+export function seo({
+  title,
+  description = site.description,
+  path,
+  suffix = site.shortName,
+}: SeoInput) {
+  const fullTitle = `${title} · ${suffix}`
   const url = `${site.url}${path}`
   const image = `${site.url}${shareImagePath(path)}`
   return {

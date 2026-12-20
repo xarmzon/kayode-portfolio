@@ -8,6 +8,7 @@ import type {
   RushCopy,
   CareerCalendarCopy,
   CvDownloadCopy,
+  HomeSeo,
   ChipRow,
   Classroom,
   Hero,
@@ -497,6 +498,14 @@ export const finale: FinaleCopy = {
   ring: 'Ring the line',
   cv: 'Download CV',
   replay: 'Replay',
+}
+
+/** The home page in browser tabs, search results and share cards. */
+export const homeSeo: HomeSeo = {
+  title: 'Kayode is on the line',
+  suffix: 'Full-stack lead developer',
+  description:
+    'Pick up and walk a night trail wired like an old telephone exchange. I build fintech products end to end, and I am open to a new role or freelance work.',
 }
 
 /** The notice shown while the CV downloads. */
