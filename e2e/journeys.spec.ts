@@ -127,3 +127,12 @@ for (const path of ['/quick', '/trail/yalo', '/trail/penaid']) {
 
 type Shift = { value: number }
 type Total = { total: number }
+
+test('every icon the pages ask for exists', async ({ page, request }) => {
+  await page.goto('/quick')
+  const icons = await page
+    .locator('link[rel*="icon"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
+  expect(icons).toHaveLength(3)
+  for (const icon of icons) expect((await request.get(icon)).status(), icon).toBe(200)
+})

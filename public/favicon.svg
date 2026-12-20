@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A K made of patch cables, with a live jack at the end. -->
+  <rect width="64" height="64" rx="15" fill="#0E1712" />
+  <g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 14v36" stroke="#EEF0E4" />
+    <path d="M45 50 24 32 37 21" stroke="#C8F25A" />
+  </g>
+  <circle cx="45" cy="15.5" r="7" fill="#22D46B" />
+</svg>
