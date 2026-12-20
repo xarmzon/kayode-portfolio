@@ -1,0 +1,5 @@
+# Everyone may read every page.
+User-agent: *
+Allow: /
+
+Sitemap: https://kayode-portfolio.xarmzon.workers.dev/sitemap.xml
