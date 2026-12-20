@@ -31,3 +31,10 @@ describe('seo', () => {
     expect(links).toEqual([{ rel: 'canonical', href: `${site.url}/map` }])
   })
 })
+
+describe('robots.txt', () => {
+  it('points at the sitemap on the current address', () => {
+    const robots = readFileSync('public/robots.txt', 'utf8')
+    expect(robots).toContain(`Sitemap: ${site.url}/sitemap.xml`)
+  })
+})

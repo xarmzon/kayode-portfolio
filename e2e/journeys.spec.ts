@@ -136,3 +136,12 @@ test('every icon the pages ask for exists', async ({ page, request }) => {
   expect(icons).toHaveLength(3)
   for (const icon of icons) expect((await request.get(icon)).status(), icon).toBe(200)
 })
+
+test('search engines get the rules and a list of pages that all open', async ({ request }) => {
+  const robots = await request.get('/robots.txt')
+  expect(await robots.text()).toContain('Allow: /')
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
+  expect(paths).toHaveLength(14)
+  for (const path of paths) expect((await request.get(path)).status(), path).toBe(200)
+})

@@ -1,0 +1,5 @@
+# Everyone may read every page.
+User-agent: *
+Allow: /
+
+Sitemap: https://adelolakayodesamson.dev/sitemap.xml
