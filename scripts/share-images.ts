@@ -86,11 +86,9 @@ function drawCard(title: string, role: string) {
     'font-size:24px;color:var(--lime)',
     'label',
   )
-  line(
-    name ?? title,
-    'font-size:80px;line-height:1.05;margin-top:20px;text-wrap:balance',
-    'font-display',
-  )
+  // Never break a line before a dash or inside a hyphenated word.
+  const heading = (name ?? title).replace(' —', '\u00a0—').replace('-', '-\u2060')
+  line(heading, 'font-size:80px;line-height:1.05;margin-top:20px;text-wrap:balance', 'font-display')
   line(role, 'font-size:30px;line-height:1.35;margin-top:24px;text-wrap:balance')
   document.body.appendChild(card)
   return document.fonts.ready.then(
