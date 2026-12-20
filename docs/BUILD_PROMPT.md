@@ -261,4 +261,4 @@ Build in five phases and stop for review after each one.
 - [x] No text breaks a rule in Confidentiality and copy rules.
 - [x] Links: yalo.ng, penaid.co, mayovest.com, github.com/xarmzon, linkedin.com/in/rastaxarm, mailto:xarmzon@gmail.com.
 - [x] Availability line on `/quick`: Open to a new role or freelance work.
-- [ ] Domain chosen (shortlist: kayode.dev, rastaxarm.dev, kayodeadelola.dev, xarmzon.dev, kayode.com.ng).
+- [x] Domain chosen: adelolakayodesamson.dev.

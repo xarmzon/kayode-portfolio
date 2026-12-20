@@ -51,13 +51,13 @@ Content modules import only Zod _types_, so Zod never ships to the browser.
 
 - `npm run share-images` redraws `public/share/` (needs Google Chrome). Run it after changing a route's title, your role or a scene.
 - `/cv.pdf` passes on the CV from Google Drive, set in `src/routes/cv[.]pdf.ts`. The file must stay shared with anyone who has the link.
-- `site.url` in `src/content/site.ts` is used in share tags and the sitemap. Change it, and the address in `public/robots.txt`, when the custom domain is attached.
+- `site.url` in `src/content/site.ts` is used in share tags and the sitemap. If the domain changes, change it and the address in `public/robots.txt`.
 
 ## Deploy
 
 1. `npx wrangler login` once.
 2. `npm run deploy`. The first deploy gives a `*.workers.dev` preview URL.
-3. Attach the custom domain in the Cloudflare dashboard (Workers → kayode-portfolio → Settings → Domains & Routes).
+3. The site is at https://adelolakayodesamson.dev. The domain is attached in the Cloudflare dashboard (Workers → kayode-portfolio → Settings → Domains & Routes).
 
 ## Status
 
