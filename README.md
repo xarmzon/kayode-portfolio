@@ -46,6 +46,12 @@ Content modules import only Zod _types_, so Zod never ships to the browser.
 3. Add its copy to `src/content/story.ts` and render it in `ChapterBody` in `src/components/chapter-page.tsx`.
 4. Run `npm run check`. Prerendering picks up the new `/trail/<slug>` route from the slug list.
 
+## Share images and the CV
+
+- `npm run share-images` redraws `public/share/` (needs Google Chrome). Run it after changing a route's title, summary or scene.
+- `/cv.pdf` redirects to the CV in Google Drive, set in `public/_redirects`. The file must stay shared with anyone who has the link.
+- `site.url` in `src/content/site.ts` is used in share tags. Change it when the custom domain is attached.
+
 ## Deploy
 
 1. `npx wrangler login` once.
@@ -54,4 +60,4 @@ Content modules import only Zod _types_, so Zod never ships to the browser.
 
 ## Status
 
-Phase 1 of 5 (foundation) is done. See the build order in the spec.
+Phases 1 to 4 are done; phase 5 (polish) is in progress. See the build order in the spec.

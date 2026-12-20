@@ -4,6 +4,7 @@ export const site: Site = {
   name: 'Adelola Kayode Samson',
   shortName: 'Kayode',
   handle: 'Rastaxarm',
+  url: 'https://kayode-portfolio.xarmzon.workers.dev',
   role: 'Full-stack lead developer in fintech',
   location: 'Ilorin, Nigeria',
   availability: 'Open to a new role or freelance work',

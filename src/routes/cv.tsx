@@ -6,7 +6,10 @@ export const Route = createFileRoute('/cv')({
   head: () => {
     const base = seo({ title: 'CV', description: `Download ${site.name}'s CV.`, path: '/cv' })
     // Static hosting has no server redirect, so the prerendered page forwards to the PDF.
-    return { meta: [...base.meta, { httpEquiv: 'refresh', content: `0; url=${site.cvPath}` }] }
+    return {
+      ...base,
+      meta: [...base.meta, { httpEquiv: 'refresh', content: `0; url=${site.cvPath}` }],
+    }
   },
   component: Cv,
 })
