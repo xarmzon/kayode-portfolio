@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as CvRouteImport } from './routes/cv'
+import { Route as CvDotpdfRouteImport } from './routes/cv[.]pdf'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as QuickRouteImport } from './routes/quick'
 import { Route as TrailChapterRouteImport } from './routes/trail.$chapter'
@@ -29,6 +30,11 @@ const CalendarRoute = CalendarRouteImport.update({
 const CvRoute = CvRouteImport.update({
   id: '/cv',
   path: '/cv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CvDotpdfRoute = CvDotpdfRouteImport.update({
+  id: '/cv.pdf',
+  path: '/cv.pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapRoute = MapRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
   '/cv': typeof CvRoute
+  '/cv.pdf': typeof CvDotpdfRoute
   '/map': typeof MapRoute
   '/quick': typeof QuickRoute
   '/trail/$chapter': typeof TrailChapterRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
   '/cv': typeof CvRoute
+  '/cv.pdf': typeof CvDotpdfRoute
   '/map': typeof MapRoute
   '/quick': typeof QuickRoute
   '/trail/$chapter': typeof TrailChapterRoute
@@ -68,20 +76,36 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
   '/cv': typeof CvRoute
+  '/cv.pdf': typeof CvDotpdfRoute
   '/map': typeof MapRoute
   '/quick': typeof QuickRoute
   '/trail/$chapter': typeof TrailChapterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/calendar' | '/cv' | '/map' | '/quick' | '/trail/$chapter'
+  fullPaths:
+    | '/'
+    | '/calendar'
+    | '/cv'
+    | '/cv.pdf'
+    | '/map'
+    | '/quick'
+    | '/trail/$chapter'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/calendar' | '/cv' | '/map' | '/quick' | '/trail/$chapter'
+  to:
+    | '/'
+    | '/calendar'
+    | '/cv'
+    | '/cv.pdf'
+    | '/map'
+    | '/quick'
+    | '/trail/$chapter'
   id:
     | '__root__'
     | '/'
     | '/calendar'
     | '/cv'
+    | '/cv.pdf'
     | '/map'
     | '/quick'
     | '/trail/$chapter'
@@ -91,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalendarRoute: typeof CalendarRoute
   CvRoute: typeof CvRoute
+  CvDotpdfRoute: typeof CvDotpdfRoute
   MapRoute: typeof MapRoute
   QuickRoute: typeof QuickRoute
   TrailChapterRoute: typeof TrailChapterRoute
@@ -117,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/cv'
       fullPath: '/cv'
       preLoaderRoute: typeof CvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cv.pdf': {
+      id: '/cv.pdf'
+      path: '/cv.pdf'
+      fullPath: '/cv.pdf'
+      preLoaderRoute: typeof CvDotpdfRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/map': {
@@ -147,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalendarRoute: CalendarRoute,
   CvRoute: CvRoute,
+  CvDotpdfRoute: CvDotpdfRoute,
   MapRoute: MapRoute,
   QuickRoute: QuickRoute,
   TrailChapterRoute: TrailChapterRoute,

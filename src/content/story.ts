@@ -6,6 +6,7 @@ import type {
   IncomingCallCopy,
   RushCopy,
   CareerCalendarCopy,
+  CvDownloadCopy,
   ChipRow,
   Classroom,
   Hero,
@@ -495,6 +496,22 @@ export const finale: FinaleCopy = {
   ring: 'Ring the line',
   cv: 'Download CV',
   replay: 'Replay',
+}
+
+/** The notice shown while the CV downloads. */
+export const cvDownload: CvDownloadCopy = {
+  label: 'CV download',
+  loading: 'Getting the CV…',
+  wait: 'It will save to your device.',
+  slow: 'Your connection is slow, but it is still coming. No need to tap again.',
+  done: 'The CV is here.',
+  doneNote: 'Look in your downloads.',
+  failed: 'The CV did not arrive.',
+  failedNote: 'Check your connection, then try again.',
+  again: 'Try again',
+  direct: 'Open it directly',
+  cancel: 'Cancel',
+  close: 'Close',
 }
 
 /** The "Kayode is calling…" easter egg: type "ring", sit idle, or long-press the logo. */

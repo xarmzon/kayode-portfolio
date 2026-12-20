@@ -632,6 +632,44 @@ html.motion .classroom-board:not([data-take='0']) .board-line {
 }
 
 /*
+ * The CV download notice. The bar follows the real download; until the size
+ * is known it slides. While it loads, CV links show they are busy.
+ */
+html.cv-loading a[href='/cv.pdf'] {
+  cursor: progress;
+}
+
+.cv-bar {
+  transform-origin: left;
+  transition: transform 200ms linear;
+}
+
+html.motion .cv-notice {
+  animation: cv-notice 220ms ease-out;
+}
+
+@keyframes cv-notice {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+.cv-waiting {
+  width: 35%;
+}
+
+html.motion .cv-waiting {
+  animation: cv-waiting 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes cv-waiting {
+  to {
+    transform: translateX(186%);
+  }
+}
+
+/*
  * "Kayode is calling…": the incoming-call card slides in (down from the top
  * on phones, up from the corner on desktop) and the phone icon shakes as it
  * rings. The card only appears when motion is allowed.

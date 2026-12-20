@@ -32,6 +32,7 @@ describe('content schema', () => {
     ['toolJobs', schema.toolJobsSchema, story.toolJobs],
     ['callLogCopy', schema.callLogCopySchema, story.callLogCopy],
     ['finale', schema.finaleSchema, story.finale],
+    ['cvDownload', schema.cvDownloadSchema, story.cvDownload],
     ['incomingCall', schema.incomingCallSchema, story.incomingCall],
     ['rush', schema.rushSchema, story.rush],
   ] as const)('%s is valid', (_name, s, data) => {

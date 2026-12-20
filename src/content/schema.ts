@@ -31,6 +31,8 @@ export const siteSchema = z.object({
   timezone: z.string(),
   email: z.email(),
   cvPath: z.string().startsWith('/'),
+  /** The downloaded file's name, without .pdf. */
+  cvFileName: z.string(),
   social: z.object({ github: url, linkedin: url }),
   description: z.string(),
 })
@@ -328,6 +330,22 @@ export const finaleSchema = z.object({
   replay: z.string(),
 })
 export type FinaleCopy = z.infer<typeof finaleSchema>
+
+export const cvDownloadSchema = z.object({
+  label: z.string(),
+  loading: z.string(),
+  wait: z.string(),
+  slow: z.string(),
+  done: z.string(),
+  doneNote: z.string(),
+  failed: z.string(),
+  failedNote: z.string(),
+  again: z.string(),
+  direct: z.string(),
+  cancel: z.string(),
+  close: z.string(),
+})
+export type CvDownloadCopy = z.infer<typeof cvDownloadSchema>
 
 export const incomingCallSchema = z.object({
   label: z.string(),

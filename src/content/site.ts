@@ -11,6 +11,7 @@ export const site: Site = {
   timezone: 'UTC+1',
   email: 'xarmzon@gmail.com',
   cvPath: '/cv.pdf',
+  cvFileName: 'Kayode_Samson_Adelola_CV',
   social: {
     github: 'https://github.com/xarmzon',
     linkedin: 'https://www.linkedin.com/in/rastaxarm',
