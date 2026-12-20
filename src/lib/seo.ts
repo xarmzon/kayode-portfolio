@@ -44,7 +44,7 @@ export function seo({
       { property: 'og:image', content: image },
       { property: 'og:image:width', content: String(SHARE_SIZE.width) },
       { property: 'og:image:height', content: String(SHARE_SIZE.height) },
-      { property: 'og:image:alt', content: `${fullTitle}. ${description}` },
+      { property: 'og:image:alt', content: `${fullTitle}. ${site.role}.` },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:image', content: image },
     ],

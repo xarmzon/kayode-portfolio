@@ -1,7 +1,9 @@
 /*
  * Draws each route's share image into public/share: the route's own title
- * and description over its chapter's world. Run `npm run share-images` after
- * changing a title, summary or scene. Needs Google Chrome; set CHROME_PATH
+ * over its chapter's world. Chat apps crop the image down to its middle
+ * square, so the card stays inside it. They show the description as text.
+ * Run `npm run share-images` after
+ * changing a title, role or scene. Needs Google Chrome; set CHROME_PATH
  * if it is not in the usual place.
  */
 import { spawn } from 'node:child_process'
@@ -9,6 +11,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chapterSlugs } from '../src/content/slugs.ts'
+import { site } from '../src/content/site.ts'
 
 const PORT = 4199
 const DEBUG_PORT = 9344
@@ -63,14 +66,14 @@ async function openTab() {
 }
 
 /** Runs in the page: keeps only the world and lays the card over it. */
-function drawCard(title: string, description: string) {
+function drawCard(title: string, role: string) {
   const world = document.querySelector('.world-backdrop')
   if (!world) throw new Error('This page has no world')
   document.body.replaceChildren(world)
   const [, number, name] = /^(?:(\d\d) )?(.*)$/.exec(title) ?? []
   const card = document.createElement('div')
   card.style.cssText =
-    'position:fixed;left:64px;top:64px;width:820px;padding:44px 48px;border-radius:32px;background:var(--ink);color:var(--paper);border:3px solid var(--rule)'
+    'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:590px;padding:44px 36px;text-align:center;border-radius:32px;background:var(--ink);color:var(--paper);border:3px solid var(--rule)'
   const line = (text: string, css: string, className = '') => {
     const p = document.createElement('p')
     p.textContent = text
@@ -80,13 +83,19 @@ function drawCard(title: string, description: string) {
   }
   line(
     number ? `Kayode · Chapter ${number}` : 'Kayode',
-    'font-size:22px;color:var(--lime)',
+    'font-size:24px;color:var(--lime)',
     'label',
   )
-  line(name ?? title, 'font-size:76px;line-height:1.05;margin-top:16px', 'font-display')
-  line(description, 'font-size:30px;line-height:1.35;margin-top:20px')
+  line(
+    name ?? title,
+    'font-size:80px;line-height:1.05;margin-top:20px;text-wrap:balance',
+    'font-display',
+  )
+  line(role, 'font-size:30px;line-height:1.35;margin-top:24px;text-wrap:balance')
   document.body.appendChild(card)
-  return document.fonts.ready.then(() => card.getBoundingClientRect().bottom)
+  return document.fonts.ready.then(
+    () => card.getBoundingClientRect().top >= 20 && card.scrollWidth <= card.clientWidth,
+  )
 }
 
 async function draw(tab: Awaited<ReturnType<typeof openTab>>, path: string, world: string) {
@@ -94,8 +103,7 @@ async function draw(tab: Awaited<ReturnType<typeof openTab>>, path: string, worl
   const tag = (pattern: RegExp) =>
     (pattern.exec(html)?.[1] ?? '').replaceAll('&#x27;', "'").replaceAll('&amp;', '&')
   const title = tag(/<title>(.*?) · [^·<]*<\/title>/)
-  const description = tag(/<meta name="description" content="([^"]*)"/)
-  if (!title || !description) throw new Error(`${path} has no title or description`)
+  if (!title) throw new Error(`${path} has no title`)
 
   await tab.send('Page.navigate', { url: `${BASE}/trail/${world}` })
   const run = (expression: string) =>
@@ -112,10 +120,10 @@ async function draw(tab: Awaited<ReturnType<typeof openTab>>, path: string, worl
     await sleep(100)
   }
   const card = await run(
-    `(${drawCard.toString()})(${JSON.stringify(title)}, ${JSON.stringify(description)})`,
+    `(${drawCard.toString()})(${JSON.stringify(title)}, ${JSON.stringify(site.role)})`,
   )
   if (card.exceptionDetails) throw new Error(`${path}: ${card.exceptionDetails.text}`)
-  if (Number(card.result.value) > 610) throw new Error(`${path}: the text does not fit`)
+  if (card.result.value !== true) throw new Error(`${path}: the text does not fit`)
   await sleep(150) // let the fonts paint
   const { data } = await tab.send<{ data: string }>('Page.captureScreenshot', { format: 'png' })
   const name = path.slice(1).replaceAll('/', '-') || 'home'
