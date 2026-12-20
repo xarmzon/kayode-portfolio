@@ -258,6 +258,8 @@ export const quickSchema = z.object({
   }),
   stack: z.array(z.string()).min(1),
   allRoles: z.string(),
+  /** Describes the photo for people who cannot see it. */
+  photo: z.string(),
   actions: z.object({ cv: z.string(), ring: z.string(), walk: z.string() }),
 })
 export type QuickCopy = z.infer<typeof quickSchema>

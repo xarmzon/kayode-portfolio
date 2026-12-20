@@ -169,7 +169,7 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 |---|---|---|---|
 | 2026 | Cousant Limited | Consultant Software Developer | Fundron admin frontend and a Zoho Sigma extension |
 | 2025 | YALO | Full-Stack Lead Developer (promoted from Frontend Developer in 2026) | Backend and frontend end to end |
-| 2023 | Penaid | Senior Developer (promoted from Software Developer in 2026) | Full-stack across the platform |
+| 2023 | Penaid | Senior Developer (promoted from Software Developer in 2026) | Full-stack across the platform, and training interns in Angular and backend development |
 | 2023 | Cousant Limited | Consultant Software Developer | Client and admin portals in React and Next.js — 30+ components, 90+ pages |
 | 2022 | Cousant Limited | Consultant (contract) | APIs and admin systems with React, Express and MongoDB on Docker and Nginx |
 | 2022 | Mayovest | Website Developer (current) | Built mayovest.com on WordPress and still looks after it, with custom plugins for trainee certificates and a video carousel |
@@ -180,6 +180,7 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 
 **09 · The classroom**
 
+- Penaid, now: training interns in Angular, and in backend development with JavaScript and TypeScript.
 - University of Ilorin, 2017–2021: taught students to program (C/C++, Fortran, LaTeX, web development).
 - Mayovest, 2022–2026: taught HTML, CSS, JavaScript and React to build interactive websites and apps. Teaching is paused; still the site's web developer.
 - Field manuals: self-contained, single-file HTML developer books.
@@ -207,7 +208,7 @@ Motion should be basic but mouthwatering: every effect acts out the story, runs 
 | Language plugs (06) | Momentum slider; the active card types its snippet | Native swipe with scroll-snap | Snippets shown in full |
 | Where I used it (07) | Hover a tool; cables snap out to the jobs | Tap a tool to reveal the jobs | Jobs always visible |
 | Call log (08) | Split-flap years flip 2026 → 2017 | Fewer flips | Years shown at once |
-| Classroom (09) | "Hello, line" written in C, Fortran, LaTeX, then HTML | Plays in view; tap to replay | All lines at once |
+| Classroom (09) | "Hello, line" written in C, Fortran, LaTeX, HTML, then TypeScript | Plays in view; tap to replay | All lines at once |
 | Hold to dial (10) | Press and hold: a rotary ring fills, then email opens; release early and it spins back | Short vibration where supported; a plain email link beside it | Plain button |
 | "Kayode is calling…" | Type "ring" or idle (45 s, once a visit); an incoming-call card slides in. Accept opens email; Decline leaves a voicemail with Ring back | Shake (where no permission prompt is needed) or long-press the logo | Off |
 | Switchboard Rush | Optional 30-second game on the map page: each call needs a tool from the toolkit map; patch it to a job that used it (YALO, Penaid, Cousant). Streaks multiply the score; share card at the end | Tap a line (or keys 1–3); lazy-loaded | Not offered |

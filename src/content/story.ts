@@ -181,7 +181,7 @@ export const callLog: CallLogEntry[] = [
     year: 2023,
     where: 'Penaid',
     role: 'Senior Developer',
-    line: 'Full-stack across the platform',
+    line: 'Full-stack across the platform, and training interns in Angular and backend development',
     current: true,
     promotedFrom: { role: 'Software Developer', year: 2026 },
     calendar: 'penaid',
@@ -254,12 +254,16 @@ export const classroom: Classroom = {
   heading: 'The classroom',
   items: [
     {
+      title: 'Penaid, now',
+      body: 'Training interns in Angular, and in backend development with JavaScript and TypeScript.',
+    },
+    {
       title: 'University of Ilorin, 2017–2021',
       body: 'Taught students to program: C/C++, Fortran, LaTeX and web development.',
     },
     {
       title: 'Mayovest, 2022–2026',
-      body: 'Taught HTML, CSS, JavaScript and React to build interactive websites and apps. Teaching is paused; still the site’s web developer.',
+      body: 'Taught HTML, CSS, JavaScript and React to build interactive websites and apps. Teaching there is paused; still the site’s web developer.',
     },
     {
       title: 'Field manuals',
@@ -276,6 +280,7 @@ export const classroom: Classroom = {
       { language: 'Fortran', where: 'University of Ilorin', code: "print *, 'Hello, line'" },
       { language: 'LaTeX', where: 'University of Ilorin', code: '\\texttt{Hello, line}' },
       { language: 'HTML', where: 'Mayovest', code: '<p>Hello, line</p>' },
+      { language: 'TypeScript', where: 'Penaid', code: "console.log('Hello, line')" },
     ],
   },
 }
@@ -390,6 +395,7 @@ export const quick: QuickCopy = {
   rows: { now: 'Now', stack: 'Stack', where: 'Where', status: 'Status' },
   stack: ['TypeScript', 'C#', 'Go', 'Deluge', 'Angular', 'React', 'AWS'],
   allRoles: 'Every role, newest first',
+  photo: 'Kayode at his desk, smiling, in a headset, with code on the laptop in front of him.',
   actions: { cv: 'Download CV', ring: 'Ring the line', walk: 'Walk the trail' },
 }
 
