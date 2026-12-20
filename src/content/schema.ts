@@ -331,6 +331,15 @@ export const finaleSchema = z.object({
 })
 export type FinaleCopy = z.infer<typeof finaleSchema>
 
+/** The home page in browser tabs, search results and share cards. */
+export const homeSeoSchema = z.object({
+  title: z.string(),
+  suffix: z.string(),
+  /** Search results cut off longer text. */
+  description: z.string().min(70).max(160),
+})
+export type HomeSeo = z.infer<typeof homeSeoSchema>
+
 export const cvDownloadSchema = z.object({
   label: z.string(),
   loading: z.string(),
