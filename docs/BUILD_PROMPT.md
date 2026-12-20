@@ -257,7 +257,7 @@ Build in five phases and stop for review after each one.
 - [x] The journey can be completed by keyboard only.
 - [x] With reduced motion on, every chapter is readable with no movement.
 - [ ] `/quick` shows roles, stack, location, availability, one line per job (where and what) and the CV link above the fold on a phone.
-- [ ] Lighthouse mobile: Performance 90 or more, Accessibility 100.
+- [x] Lighthouse mobile: Performance 90 or more, Accessibility 100.
 - [x] No text breaks a rule in Confidentiality and copy rules.
 - [x] Links: yalo.ng, penaid.co, mayovest.com, github.com/xarmzon, linkedin.com/in/rastaxarm, mailto:xarmzon@gmail.com.
 - [x] Availability line on `/quick`: Open to a new role or freelance work.
