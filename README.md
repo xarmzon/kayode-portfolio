@@ -16,15 +16,16 @@ npm run dev        # http://localhost:3000
 
 ## Scripts
 
-| Script                            | What it does                                                      |
-| --------------------------------- | ----------------------------------------------------------------- |
-| `npm run dev`                     | Vite dev server with the Workers runtime                          |
-| `npm run build`                   | Production build; prerenders every route                          |
-| `npm run preview`                 | Build, then serve the output locally                              |
-| `npm run check`                   | Types, lint, format check, tests, build — run before every commit |
-| `npm run test`                    | Vitest                                                            |
-| `npm run lint` / `npm run format` | ESLint / Prettier                                                 |
-| `npm run deploy`                  | Build and `wrangler deploy`                                       |
+| Script                            | What it does                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------ |
+| `npm run dev`                     | Vite dev server with the Workers runtime                                       |
+| `npm run build`                   | Production build; prerenders every route                                       |
+| `npm run preview`                 | Build, then serve the output locally                                           |
+| `npm run check`                   | Types, lint, format check, tests, build — run before every commit              |
+| `npm run test`                    | Vitest                                                                         |
+| `npm run test:e2e`                | Build, then key journeys and accessibility in Google Chrome, desktop and phone |
+| `npm run lint` / `npm run format` | ESLint / Prettier                                                              |
+| `npm run deploy`                  | Build and `wrangler deploy`                                                    |
 
 ## Where things live
 

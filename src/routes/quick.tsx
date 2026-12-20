@@ -43,7 +43,7 @@ function Quick() {
   ]
 
   return (
-    <main id="content" className="mx-auto max-w-5xl gutter py-6 md:py-14">
+    <main id="content" className="mx-auto max-w-5xl gutter py-6 md:pb-14">
       <OsWindow title={quick.kicker} route="/quick">
         <div className="grid gap-6 p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-8 md:p-8">
           <div>

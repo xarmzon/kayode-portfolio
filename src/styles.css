@@ -533,6 +533,31 @@ html.motion .type-snippet.is-typing {
     type-caret 600ms steps(1) infinite;
 }
 
+/*
+ * Below desktop width the code wraps, so none of it hides behind a second
+ * sideways scroll inside the slider. Wrapped lines wipe in instead of typing.
+ */
+@media (max-width: 63.99rem) {
+  .type-snippet {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  html.motion .type-snippet.is-typing {
+    border-right: 0;
+    animation: wipe-snippet calc(var(--n) * 25ms) steps(var(--n)) both;
+  }
+}
+
+@keyframes wipe-snippet {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 @keyframes type-snippet {
   from {
     max-width: 0;
