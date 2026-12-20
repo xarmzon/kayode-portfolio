@@ -18,8 +18,8 @@ const lines = classroom.board.lines.map((line, i, all) => {
 
 /**
  * Chapter 09: the classroom board. "Hello, line" is written in C, Fortran
- * and LaTeX (University of Ilorin), then Mayovest types the HTML. It plays
- * once when the board comes into view; tapping it plays the lesson again.
+ * and LaTeX (University of Ilorin), then HTML (Mayovest) and TypeScript
+ * (Penaid). It plays once when the board comes into view; tapping it plays the lesson again.
  * The typing is CSS; with reduced motion or without JavaScript every line
  * is simply on the board.
  */

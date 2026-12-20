@@ -5,6 +5,8 @@ import { NowBadge } from '@/components/now-badge'
 import { OsWindow } from '@/components/os-window'
 import { seo } from '@/lib/seo'
 import { promotionLabel } from '@/components/calendar/timeline'
+import photoLarge from '@/assets/kayode-1080.webp'
+import photoSmall from '@/assets/kayode-560.webp'
 
 export const Route = createFileRoute('/quick')({
   head: () =>
@@ -90,6 +92,17 @@ function Quick() {
           </div>
 
           <section aria-labelledby="all-roles">
+            {/* On phones this comes after the facts and the CV link, so they stay above the fold. */}
+            <img
+              src={photoLarge}
+              srcSet={`${photoSmall} 560w, ${photoLarge} 1080w`}
+              sizes="(width < 48rem) calc(100vw - 4.5rem), 29rem"
+              width={1080}
+              height={667}
+              loading="lazy"
+              alt={quick.photo}
+              className="mb-5 h-auto w-full rounded-2xl"
+            />
             <h2 id="all-roles" className="label text-muted-dark">
               {quick.allRoles}
             </h2>
