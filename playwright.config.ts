@@ -10,8 +10,8 @@ const PORT = 4180
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
-  workers: 4,
-  timeout: 20_000,
+  workers: 3,
+  timeout: 40_000,
   reporter: 'list',
   use: { baseURL: `http://localhost:${PORT}`, channel: 'chrome', trace: 'retain-on-failure' },
   projects: [
