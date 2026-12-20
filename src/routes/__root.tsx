@@ -5,6 +5,7 @@ import { SiteNav } from '@/components/site-nav'
 import { CallStatusBar } from '@/components/call-status-bar'
 import { NotFoundPage } from '@/components/error-pages'
 import { IncomingCall } from '@/components/incoming-call'
+import { CvDownload } from '@/components/cv-download'
 import { PlugCursor } from '@/components/plug-cursor'
 import { LOCK_SCREEN_SCRIPT } from '@/lib/lock'
 import { BOOT_SCRIPT } from '@/lib/boot'
@@ -51,6 +52,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         </div>
         <IncomingCall />
         <PlugCursor />
+        <CvDownload />
         <Scripts />
       </body>
     </html>

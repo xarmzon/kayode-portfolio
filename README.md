@@ -49,7 +49,7 @@ Content modules import only Zod _types_, so Zod never ships to the browser.
 ## Share images and the CV
 
 - `npm run share-images` redraws `public/share/` (needs Google Chrome). Run it after changing a route's title, summary or scene.
-- `/cv.pdf` redirects to the CV in Google Drive, set in `public/_redirects`. The file must stay shared with anyone who has the link.
+- `/cv.pdf` passes on the CV from Google Drive, set in `src/routes/cv[.]pdf.ts`. The file must stay shared with anyone who has the link.
 - `site.url` in `src/content/site.ts` is used in share tags. Change it when the custom domain is attached.
 
 ## Deploy
