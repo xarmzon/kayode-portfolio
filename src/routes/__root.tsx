@@ -10,7 +10,13 @@ import { PlugCursor } from '@/components/plug-cursor'
 import { LOCK_SCREEN_SCRIPT } from '@/lib/lock'
 import { BOOT_SCRIPT } from '@/lib/boot'
 import { MOTION_SCRIPT } from '@/lib/motion-flag'
+import sansFont from '@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2?url'
+import monoFont from '@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2?url'
+import displayFont from '@fontsource/tilt-warp/files/tilt-warp-latin-400-normal.woff2?url'
 import appCss from '../styles.css?url'
+
+/** Every page uses these three, so they start loading before the styles are read. */
+const fonts = [displayFont, sansFont, monoFont]
 
 export const Route = createRootRoute({
   head: () => ({
@@ -21,7 +27,16 @@ export const Route = createRootRoute({
       { title: `${site.shortName} · ${site.role}` },
       { name: 'description', content: site.description },
     ],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    links: [
+      ...fonts.map((href) => ({
+        rel: 'preload',
+        href,
+        as: 'font',
+        type: 'font/woff2',
+        crossOrigin: 'anonymous' as const,
+      })),
+      { rel: 'stylesheet', href: appCss },
+    ],
   }),
   shellComponent: RootDocument,
   notFoundComponent: NotFoundPage,
