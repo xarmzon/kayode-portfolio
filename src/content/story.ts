@@ -2,6 +2,7 @@ import type {
   BootCopy,
   CallLogCopy,
   CallLogEntry,
+  ErrorPagesCopy,
   FinaleCopy,
   IncomingCallCopy,
   RushCopy,
@@ -536,4 +537,27 @@ export const rush: RushCopy = {
   shareText: 'I patched {patched} calls on Kayode’s switchboard and scored {score}. Beat it:',
   again: 'Play again',
   close: 'Close',
+}
+
+/** The page for a wrong address, and the page for a crash. */
+export const errorPages: ErrorPagesCopy = {
+  notFound: {
+    window: 'Line not found',
+    label: 'Error 404',
+    heading: 'Nobody picks up here.',
+    text: 'This page does not exist. The link may be old, or the address may have a typo.',
+    dialled: 'You dialled',
+  },
+  dropped: {
+    window: 'Call dropped',
+    label: 'Something broke',
+    heading: 'The line dropped.',
+    text: 'That is on my side, not yours. Redial to load the page again; it usually works.',
+    redial: 'Redial',
+    tell: 'Still broken? Tell me',
+    subject: 'A page on your site is broken',
+    body: 'This page broke:',
+  },
+  start: 'Back to the start',
+  map: 'Open the map',
 }

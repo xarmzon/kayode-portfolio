@@ -368,3 +368,24 @@ export const rushSchema = z.object({
   close: z.string(),
 })
 export type RushCopy = z.infer<typeof rushSchema>
+
+const deadLineSchema = z.object({
+  window: z.string(),
+  label: z.string(),
+  heading: z.string(),
+  text: z.string(),
+})
+export const errorPagesSchema = z.object({
+  /** A page that does not exist. */
+  notFound: deadLineSchema.extend({ dialled: z.string() }),
+  /** A page that crashed. */
+  dropped: deadLineSchema.extend({
+    redial: z.string(),
+    tell: z.string(),
+    subject: z.string(),
+    body: z.string(),
+  }),
+  start: z.string(),
+  map: z.string(),
+})
+export type ErrorPagesCopy = z.infer<typeof errorPagesSchema>
