@@ -3,6 +3,7 @@ import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { site } from '@/content'
 import { SiteNav } from '@/components/site-nav'
 import { CallStatusBar } from '@/components/call-status-bar'
+import { NotFoundPage } from '@/components/error-pages'
 import { IncomingCall } from '@/components/incoming-call'
 import { PlugCursor } from '@/components/plug-cursor'
 import { LOCK_SCREEN_SCRIPT } from '@/lib/lock'
@@ -22,15 +23,7 @@ export const Route = createRootRoute({
     links: [{ rel: 'stylesheet', href: appCss }],
   }),
   shellComponent: RootDocument,
-  notFoundComponent: () => (
-    <main id="content" className="mx-auto max-w-3xl gutter py-24">
-      <p className="label text-lime">Line not found</p>
-      <h1 className="mt-3 font-display text-h2">That line is dead.</h1>
-      <a className="mt-6 inline-block underline" href="/">
-        Back to the start
-      </a>
-    </main>
-  ),
+  notFoundComponent: NotFoundPage,
 })
 
 function RootDocument({ children }: { children: ReactNode }) {

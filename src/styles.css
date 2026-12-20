@@ -773,3 +773,32 @@ html.plug
 html.plug :is(a.rounded-pill, button.rounded-pill, [data-magnetic]) {
   transition: translate 180ms ease-out;
 }
+
+/*
+ * Error pages. The unplugged cable hangs and sways from its wall socket, and
+ * the empty jack's lamp blinks. With reduced motion both stay still.
+ */
+html.motion .dead-cable {
+  transform-box: view-box;
+  transform-origin: 40px 28px;
+  animation: dead-cable 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes dead-cable {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+html.motion .dead-lamp {
+  animation: dead-lamp 1.4s steps(2, jump-none) infinite;
+}
+
+@keyframes dead-lamp {
+  to {
+    opacity: 0.25;
+  }
+}
