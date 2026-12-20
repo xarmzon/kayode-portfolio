@@ -8,6 +8,35 @@
 @import 'shadcn/tailwind.css';
 
 /*
+ * Stand-ins shown until the real fonts arrive, stretched to the same width so
+ * the text does not wrap again and push the page around. The percentages are
+ * the real font's width over the stand-in's, measured on the site's own text.
+ * Roboto is Android's Arial; its mono and the others share one letter width.
+ */
+@font-face {
+  font-family: 'Geologica Stand-in';
+  src: local('Arial'), local('Roboto');
+  font-weight: 100 500;
+  size-adjust: 107%;
+}
+@font-face {
+  font-family: 'Geologica Stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 900;
+  size-adjust: 103.2%;
+}
+@font-face {
+  font-family: 'Tilt Warp Stand-in';
+  src: local('Arial'), local('Roboto');
+  size-adjust: 103.8%;
+}
+@font-face {
+  font-family: 'Martian Mono Stand-in';
+  src: local('Menlo'), local('Courier New'), local('Roboto Mono'), local('Droid Sans Mono');
+  size-adjust: 116.4%;
+}
+
+/*
  * The site is always dark-first and has no theme switch. shadcn components
  * carry dark: styles meant for a toggle; scope them to a .dark class the site
  * never sets, so they don't fire when the visitor's system is in dark mode.
@@ -83,9 +112,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-display: 'Tilt Warp', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Geologica Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Martian Mono Variable', ui-monospace, monospace;
+  --font-display: 'Tilt Warp', 'Tilt Warp Stand-in', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geologica Variable', 'Geologica Stand-in', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Martian Mono Variable', 'Martian Mono Stand-in', ui-monospace, monospace;
 
   /* Fluid type: H1 42–104px, H2 32–64px, body 15–17px (390–1440px viewports). */
   --text-h1: clamp(2.625rem, 1.5rem + 5.6vw, 6.5rem);
@@ -133,6 +162,7 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
@@ -404,25 +434,31 @@ html.boot body {
 /*
  * 02–05 · Lines dialing in. The window carries data-dial; `pending` is the
  * prerendered state, shown as LIVE unless <html> has `motion`, where it
- * starts at DIALING…. The cable fills with transform only.
+ * starts at DIALING…. The cable fills with transform only. The three labels
+ * share one spot, so the longest keeps its room and nothing moves on LIVE.
  */
+.dial-labels {
+  display: inline-grid;
+}
+
 .dial-label {
-  display: none;
+  grid-area: 1 / 1;
+  visibility: hidden;
 }
 
 [data-dial='pending'] .dial-live,
 [data-dial='live'] .dial-live,
 [data-dial='dialing'] .dial-dialing,
 [data-dial='ringing'] .dial-ringing {
-  display: inline;
+  visibility: visible;
 }
 
 html.motion [data-dial='pending'] .dial-live {
-  display: none;
+  visibility: hidden;
 }
 
 html.motion [data-dial='pending'] .dial-dialing {
-  display: inline;
+  visibility: visible;
 }
 
 .dial-cable {

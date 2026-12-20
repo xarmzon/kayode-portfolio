@@ -103,3 +103,27 @@ test('an unknown address answers 404 with a way back', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Nobody picks up here.' })).toBeVisible()
   await expect(page.locator('#content a[href="/"]').first()).toBeVisible()
 })
+
+for (const path of ['/quick', '/trail/yalo', '/trail/penaid']) {
+  test(`${path} stays still while it loads, even when the fonts are late`, async ({ page }) => {
+    await page.route('**/*.woff2', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+      await route.continue()
+    })
+    await page.addInitScript(() => {
+      const shift = { total: 0 }
+      Object.assign(window, { shift })
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) shift.total += (entry as unknown as Shift).value
+      }).observe({ type: 'layout-shift', buffered: true })
+    })
+    await page.goto(path)
+    // Long enough for the fonts to arrive and the line to go LIVE.
+    await page.waitForTimeout(4000)
+    const total = await page.evaluate(() => (window as unknown as { shift: Total }).shift.total)
+    expect(total).toBeLessThan(0.05)
+  })
+}
+
+type Shift = { value: number }
+type Total = { total: number }

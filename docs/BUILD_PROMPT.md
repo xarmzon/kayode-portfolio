@@ -253,12 +253,12 @@ Build in five phases and stop for review after each one.
 
 **Acceptance checklist**
 
-- [ ] Every route in the routes table loads directly and has its own title and share image.
-- [ ] The journey can be completed by keyboard only.
-- [ ] With reduced motion on, every chapter is readable with no movement.
+- [x] Every route in the routes table loads directly and has its own title and share image.
+- [x] The journey can be completed by keyboard only.
+- [x] With reduced motion on, every chapter is readable with no movement.
 - [ ] `/quick` shows roles, stack, location, availability, one line per job (where and what) and the CV link above the fold on a phone.
 - [ ] Lighthouse mobile: Performance 90 or more, Accessibility 100.
-- [ ] No text breaks a rule in Confidentiality and copy rules.
-- [ ] Links: yalo.ng, penaid.co, mayovest.com, github.com/xarmzon, linkedin.com/in/rastaxarm, mailto:xarmzon@gmail.com.
+- [x] No text breaks a rule in Confidentiality and copy rules.
+- [x] Links: yalo.ng, penaid.co, mayovest.com, github.com/xarmzon, linkedin.com/in/rastaxarm, mailto:xarmzon@gmail.com.
 - [x] Availability line on `/quick`: Open to a new role or freelance work.
 - [ ] Domain chosen (shortlist: kayode.dev, rastaxarm.dev, kayodeadelola.dev, xarmzon.dev, kayode.com.ng).

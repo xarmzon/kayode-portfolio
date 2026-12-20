@@ -118,10 +118,10 @@ export function LineWindow({ line }: { line: Line }) {
  */
 function DialLabel({ live }: { live: string }) {
   return (
-    <>
+    <span className="dial-labels">
       <span className="dial-label dial-dialing">{lineWindow.dialing}</span>
       <span className="dial-label dial-ringing">{lineWindow.ringing}</span>
       <span className="dial-label dial-live">{live}</span>
-    </>
+    </span>
   )
 }
