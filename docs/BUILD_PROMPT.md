@@ -169,7 +169,7 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 |---|---|---|---|
 | 2026 | Cousant Limited | Consultant Software Developer | Fundron admin frontend and a Zoho Sigma extension |
 | 2025 | YALO | Full-Stack Lead Developer (promoted from Frontend Developer in 2026) | Backend and frontend end to end |
-| 2023 | Penaid | Senior Developer (promoted from Software Developer in 2026) | Full-stack across the platform, and teaching Angular and backend development |
+| 2023 | Penaid | Senior Developer (promoted from Software Developer in 2026) | Full-stack across the platform, and training interns in Angular and backend development |
 | 2023 | Cousant Limited | Consultant Software Developer | Client and admin portals in React and Next.js — 30+ components, 90+ pages |
 | 2022 | Cousant Limited | Consultant (contract) | APIs and admin systems with React, Express and MongoDB on Docker and Nginx |
 | 2022 | Mayovest | Website Developer (current) | Built mayovest.com on WordPress and still looks after it, with custom plugins for trainee certificates and a video carousel |
@@ -180,7 +180,7 @@ Each chapter pairs one world, one action and one block of content. Use the copy 
 
 **09 · The classroom**
 
-- Penaid, now: teaching Angular, and backend development with JavaScript and TypeScript.
+- Penaid, now: training interns in Angular, and in backend development with JavaScript and TypeScript.
 - University of Ilorin, 2017–2021: taught students to program (C/C++, Fortran, LaTeX, web development).
 - Mayovest, 2022–2026: taught HTML, CSS, JavaScript and React to build interactive websites and apps. Teaching is paused; still the site's web developer.
 - Field manuals: self-contained, single-file HTML developer books.

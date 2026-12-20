@@ -181,7 +181,7 @@ export const callLog: CallLogEntry[] = [
     year: 2023,
     where: 'Penaid',
     role: 'Senior Developer',
-    line: 'Full-stack across the platform, and teaching Angular and backend development',
+    line: 'Full-stack across the platform, and training interns in Angular and backend development',
     current: true,
     promotedFrom: { role: 'Software Developer', year: 2026 },
     calendar: 'penaid',
@@ -255,7 +255,7 @@ export const classroom: Classroom = {
   items: [
     {
       title: 'Penaid, now',
-      body: 'Teaching Angular, and backend development with JavaScript and TypeScript.',
+      body: 'Training interns in Angular, and in backend development with JavaScript and TypeScript.',
     },
     {
       title: 'University of Ilorin, 2017–2021',
