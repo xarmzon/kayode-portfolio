@@ -22,6 +22,8 @@ export const siteSchema = z.object({
   name: z.string(),
   shortName: z.string(),
   handle: z.string(),
+  /** Where the site lives, without a trailing slash. Change it with the domain. */
+  url: url.refine((u) => !u.endsWith('/')),
   role: z.string(),
   location: z.string(),
   /** Shown on /quick. */

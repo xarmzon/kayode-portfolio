@@ -103,7 +103,7 @@ There are three ways in: the journey (default), the trail map (jump anywhere), a
 | `/map` | Trail map with "You are here" and visited stops |
 | `/calendar` | Career Calendar (timeline view by default) |
 | `/quick` | The 60-second version |
-| `/cv` | Downloads `cv.pdf` |
+| `/cv` | Downloads `cv.pdf`, which `public/_redirects` points at the CV in Google Drive |
 
 Remember visited chapters in `localStorage` (wrapped in try/catch) so the map stays lit and returning visitors resume where they left off.
 
